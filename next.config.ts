@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Pages d'administration dynamiques (cookies de session, données temps réel) :
+  // le Cache Components expérimental est désactivé pour garantir un rendu
+  // toujours frais de la console de supervision.
   turbopack: {
     rules: {
       "*.css": {
@@ -11,6 +11,13 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
+  },
+  images: {
+    // Logos officiels servis en SVG vectoriel (assets statiques internes de
+    // confiance) — configuration durcie recommandée par la documentation Next.js.
+    dangerouslyAllowSVG: true,
+    contentDispositionType: "attachment",
+    contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
   },
 };
 
