@@ -26,7 +26,17 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="fr" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="fr" className="h-full scroll-smooth antialiased" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        {/* Police de marque chargée en CDN : si le réseau est indisponible,
+            la pile système définie dans --font-jakarta prend le relais. */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"/>
+        {/* PWA — thème Vert Sapin StageTrack */}
+        <meta name="theme-color" content="#0B3B70" />
+        <meta name="mobile-web-app-capable" content="yes" />
+      </head>
       <body className="min-h-full flex flex-col bg-[#F8FAFC] text-slate-900">
         {children}
         <Toaster position="top-right" richColors closeButton />
