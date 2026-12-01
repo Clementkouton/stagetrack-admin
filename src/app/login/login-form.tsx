@@ -40,7 +40,7 @@ export function LoginForm() {
           autoComplete="username"
           required
           placeholder="admin@stagetrack.bj"
-          className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#0B3B70] focus:ring-2 focus:ring-[#0B3B70]/25"
+          className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#0852dd] focus:ring-2 focus:ring-[#0852dd]/25"
         />
       </div>
 
@@ -55,7 +55,7 @@ export function LoginForm() {
           autoComplete="current-password"
           required
           placeholder="••••••••••••"
-          className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#0B3B70] focus:ring-2 focus:ring-[#0B3B70]/25"
+          className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#0852dd] focus:ring-2 focus:ring-[#0852dd]/25"
         />
       </div>
 
@@ -68,7 +68,7 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={pending}
-        className="flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#0B3B70] text-sm font-semibold text-white transition hover:bg-[#082A52] disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#0852dd] text-sm font-semibold text-white transition hover:bg-[#082A52] disabled:cursor-not-allowed disabled:opacity-60"
       >
         {pending ? <Loader2Icon className="h-4 w-4 animate-spin" aria-hidden="true" /> : <LogInIcon className="h-4 w-4" aria-hidden="true" />}
         {pending ? "Vérification en cours…" : "Se connecter au centre de supervision"}

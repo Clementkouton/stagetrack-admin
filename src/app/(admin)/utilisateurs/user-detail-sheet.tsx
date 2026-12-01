@@ -65,7 +65,7 @@ export function UserDetailSheet({ user }: { user: UserRow }) {
     <>
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger
-          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 text-xs font-medium text-slate-500 transition hover:border-[#0B3B70]/50 hover:text-[#0B3B70]"
+          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 text-xs font-medium text-slate-500 transition hover:border-[#0852dd]/50 hover:text-[#0852dd]"
           title="Ouvrir la fiche utilisateur"
         >
           <EyeIcon className="h-3.5 w-3.5" aria-hidden="true" /> Fiche
@@ -73,7 +73,7 @@ export function UserDetailSheet({ user }: { user: UserRow }) {
         </SheetTrigger>
         <SheetContent className="w-full sm:max-w-lg">
           <SheetHeader>
-            <SheetTitle className="text-[#0B3B70]">{user.fullName}</SheetTitle>
+            <SheetTitle className="text-[#0852dd]">{user.fullName}</SheetTitle>
             <SheetDescription className="text-xs">{user.email} — gestion globale du compte</SheetDescription>
           </SheetHeader>
           <div className="space-y-4">
@@ -115,7 +115,7 @@ export function UserDetailSheet({ user }: { user: UserRow }) {
                   <p className="text-xs font-semibold text-slate-700">Réinitialiser le mot de passe</p>
                   <p className="text-[11px] text-slate-400">Génère un mot de passe temporaire + envoi Gmail optionnel</p>
                 </div>
-                <Button size="sm" variant="outline" className="gap-1.5 border-[#0B3B70]/40 text-[#0B3B70] hover:bg-[#0B3B70]/5" disabled={pending} onClick={handleResetPassword}>
+                <Button size="sm" variant="outline" className="gap-1.5 border-[#0852dd]/40 text-[#0852dd] hover:bg-[#0852dd]/5" disabled={pending} onClick={handleResetPassword}>
                   {pending ? <Loader2Icon className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <KeyRoundIcon className="h-3.5 w-3.5" aria-hidden="true" />}
                   Générer
                 </Button>
@@ -191,13 +191,13 @@ export function UserDetailSheet({ user }: { user: UserRow }) {
       <Dialog open={passwordModal !== null} onOpenChange={(value) => !value && setPasswordModal(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle className="text-[#0B3B70]">Mot de passe temporaire généré</DialogTitle>
+            <DialogTitle className="text-[#0852dd]">Mot de passe temporaire généré</DialogTitle>
             <DialogDescription>Transmettez-le de façon sécurisée ; il devra être changé à la prochaine connexion.</DialogDescription>
           </DialogHeader>
           {passwordModal ? (
             <div className="space-y-4">
-              <div className="flex items-center justify-between gap-3 rounded-lg border border-[#0B3B70]/30 bg-[#0B3B70]/5 p-3">
-                <code className="text-lg font-bold tracking-wide text-[#0B3B70]">{passwordModal.temporaryPassword}</code>
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-[#0852dd]/30 bg-[#0852dd]/5 p-3">
+                <code className="text-lg font-bold tracking-wide text-[#0852dd]">{passwordModal.temporaryPassword}</code>
                 <Button
                   size="sm"
                   variant="outline"

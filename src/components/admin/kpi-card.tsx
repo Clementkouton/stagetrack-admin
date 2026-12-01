@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 const TONES = {
-  navy: { card: "border-slate-200/80", value: "text-[#0B3B70]", chip: "bg-[#0B3B70]/10 text-[#0B3B70]" },
+  navy: { card: "border-slate-200/80", value: "text-[#0852dd]", chip: "bg-[#0852dd]/10 text-[#0852dd]" },
   lime: { card: "border-[#D9F2B4]/70 bg-[#D9F2B4]/15", value: "text-[#166534]", chip: "bg-[#D9F2B4]/50 text-[#166534]" },
   gold: { card: "border-[#B8A02E]/40 bg-[#B8A02E]/10", value: "text-[#8A7414]", chip: "bg-[#B8A02E]/20 text-[#8A7414]" },
   slate: { card: "border-slate-200/80", value: "text-slate-700", chip: "bg-slate-100 text-slate-600" },

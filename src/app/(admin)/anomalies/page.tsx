@@ -57,7 +57,7 @@ export default async function AnomaliesPage({ searchParams }: { searchParams: Se
               key={t.key}
               href={`/anomalies?tab=${t.key}`}
               className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
-                active ? "border-[#0B3B70] bg-[#0B3B70] text-white" : "border-slate-200 bg-white text-slate-600 hover:border-[#0B3B70]/40"
+                active ? "border-[#0852dd] bg-[#0852dd] text-white" : "border-slate-200 bg-white text-slate-600 hover:border-[#0852dd]/40"
               }`}
             >
               <t.icon className="h-4 w-4" aria-hidden="true" />
@@ -123,7 +123,7 @@ export default async function AnomaliesPage({ searchParams }: { searchParams: Se
           {/* Conventions en attente > 15 jours */}
           <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-semibold text-[#0B3B70]">Conventions en attente &gt; 15 jours</CardTitle>
+                <CardTitle className="text-sm font-semibold text-[#0852dd]">Conventions en attente &gt; 15 jours</CardTitle>
               <CardDescription className="text-xs">Signature entreprise non apposée — relance ou réparation du code QR possibles</CardDescription>
             </CardHeader>
             <CardContent className="p-0">
@@ -155,7 +155,7 @@ export default async function AnomaliesPage({ searchParams }: { searchParams: Se
           {/* Comptes sans profil complété */}
           <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-semibold text-[#0B3B70]">Comptes sans profil complété</CardTitle>
+                <CardTitle className="text-sm font-semibold text-[#0852dd]">Comptes sans profil complété</CardTitle>
               <CardDescription className="text-xs">Onboarding non terminé depuis plus de 5 jours</CardDescription>
             </CardHeader>
             <CardContent className="p-0">
@@ -187,7 +187,7 @@ export default async function AnomaliesPage({ searchParams }: { searchParams: Se
           {/* Stages actifs sans tuteur */}
           <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-semibold text-[#0B3B70]">Stages actifs sans tuteur désigné</CardTitle>
+                <CardTitle className="text-sm font-semibold text-[#0852dd]">Stages actifs sans tuteur désigné</CardTitle>
               <CardDescription className="text-xs">Encadrement entreprise manquant — relance Admin RH</CardDescription>
             </CardHeader>
             <CardContent className="p-0">
@@ -217,7 +217,7 @@ export default async function AnomaliesPage({ searchParams }: { searchParams: Se
           {/* Stages actifs sans convention */}
           <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm">
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-semibold text-[#0B3B70]">Stages actifs sans convention</CardTitle>
+                <CardTitle className="text-sm font-semibold text-[#0852dd]">Stages actifs sans convention</CardTitle>
               <CardDescription className="text-xs">Démarrage non formalisé juridiquement — relance prioritaire</CardDescription>
             </CardHeader>
             <CardContent className="p-0">

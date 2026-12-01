@@ -23,7 +23,7 @@ export async function replyTicketAction(ticketId: string, reply: string, markRes
     subject: `Réponse StageTrack — ${ticket.subject}`,
     html: `<p>Bonjour ${ticket.senderName},</p>
     <p>Votre demande « <strong>${ticket.subject}</strong> » déposée le ${formatDateTime(ticket.createdAt)} a été traitée par notre équipe support.</p>
-    <div style="background:#F8FAFC;border-left:3px solid #0B3B70;padding:12px 14px">${cleanReply.replace(/\n/g, "<br/>")}</div>
+    <div style="background:#F8FAFC;border-left:3px solid #0852dd;padding:12px 14px">${cleanReply.replace(/\n/g, "<br/>")}</div>
     <p style="color:#64748b">Réponse envoyée le ${formatDateTime(new Date())} par ${admin.fullName} — Centre de Supervision StageTrack.</p>`,
     text: cleanReply,
   });

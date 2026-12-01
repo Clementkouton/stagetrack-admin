@@ -56,7 +56,7 @@ export async function resetUserPasswordAction(userId: string, sendByEmail: boole
       html: `<p>Bonjour ${user.fullName},</p>
       <p>Votre mot de passe a été réinitialisé par le centre de supervision StageTrack.</p>
       <p style="background:#F8FAFC;border:1px solid #E2E8F0;border-radius:8px;padding:14px;font-size:15px">
-        <strong>Mot de passe temporaire : </strong><code style="color:#0B3B70;font-weight:bold">${temporaryPassword}</code>
+        <strong>Mot de passe temporaire : </strong><code style="color:#0852dd;font-weight:bold">${temporaryPassword}</code>
       </p>
       <p>Pour des raisons de sécurité, changez-le dès votre prochaine connexion.</p>
       <p style="color:#64748b">Émis le ${formatDateTime(new Date())} par ${admin.fullName} (centre de supervision).</p>`,

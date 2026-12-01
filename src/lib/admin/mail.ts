@@ -63,12 +63,12 @@ export async function sendAdminMail(params: {
 function buildEmailShell(subject: string, innerHtml: string): string {
   return `
   <div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden">
-    <div style="background:#0B3B70;color:#ffffff;padding:24px 32px">
+    <div style="background:#0852dd;color:#ffffff;padding:24px 32px">
       <div style="font-size:18px;font-weight:bold;letter-spacing:0.5px">StageTrack</div>
       <div style="font-size:12px;color:#D9F2B4;margin-top:4px">Centre de Supervision &amp; Gouvernance — République du Bénin</div>
     </div>
     <div style="padding:28px 32px;color:#0f172a;font-size:14px;line-height:1.6">
-      <h2 style="margin:0 0 16px;font-size:17px;color:#0B3B70">${subject}</h2>
+      <h2 style="margin:0 0 16px;font-size:17px;color:#0852dd">${subject}</h2>
       ${innerHtml}
     </div>
     <div style="background:#F8FAFC;padding:16px 32px;color:#64748b;font-size:11px;border-top:1px solid #e2e8f0">

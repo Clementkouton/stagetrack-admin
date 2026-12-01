@@ -31,13 +31,13 @@ export function IncidentResolveButton({ incidentId, studentName, disabled }: { i
 
   return (
     <>
-      <Button size="sm" className="gap-1.5 bg-[#0B3B70] text-white hover:bg-[#082A52]" disabled={pending || disabled} onClick={() => setOpen(true)}>
+      <Button size="sm" className="gap-1.5 bg-[#0852dd] text-white hover:bg-[#082A52]" disabled={pending || disabled} onClick={() => setOpen(true)}>
         <GavelIcon className="h-3.5 w-3.5" aria-hidden="true" /> Arbitrer
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle className="text-[#0B3B70]">Arbitrage de l&apos;incident — {studentName}</DialogTitle>
+            <DialogTitle className="text-[#0852dd]">Arbitrage de l&apos;incident — {studentName}</DialogTitle>
             <DialogDescription>
               Rédigez la décision d&apos;arbitrage. Elle sera notifiée par e-mail à l&apos;entreprise et à l&apos;université concernées.
             </DialogDescription>
@@ -46,7 +46,7 @@ export function IncidentResolveButton({ incidentId, studentName, disabled }: { i
             <Textarea rows={5} value={decision} onChange={(event) => setDecision(event.target.value)} placeholder="Ex : après audition des parties, le centre de supervision décide d'un avertissement formel consigné au dossier du stagiaire, d'un plan de rattrapage des séances manquées et d'un suivi hebdomadaire par le tuteur pendant 4 semaines…" />
             <div className="flex justify-end gap-2">
               <Button variant="outline" onClick={() => setOpen(false)}>Annuler</Button>
-              <Button className="bg-[#0B3B70] hover:bg-[#082A52]" disabled={pending || decision.trim().length < 15} onClick={submit}>
+              <Button className="bg-[#0852dd] hover:bg-[#082A52]" disabled={pending || decision.trim().length < 15} onClick={submit}>
                 Notifier la décision
               </Button>
             </div>
@@ -75,7 +75,7 @@ export function AnomalyQuickActions({ kind, targetId, repairable, disabled }: { 
 
   return (
     <div className="flex items-center justify-end gap-1.5">
-      <Button size="sm" variant="outline" className="gap-1.5 border-[#0B3B70]/40 text-[#0B3B70] hover:bg-[#0B3B70]/5" disabled={pending || disabled} onClick={() => run(() => sendAnomalyReminderAction(kind, targetId))} title="Envoyer une relance par e-mail Gmail">
+      <Button size="sm" variant="outline" className="gap-1.5 border-[#0852dd]/40 text-[#0852dd] hover:bg-[#0852dd]/5" disabled={pending || disabled} onClick={() => run(() => sendAnomalyReminderAction(kind, targetId))} title="Envoyer une relance par e-mail Gmail">
         {pending ? <Loader2Icon className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <MailIcon className="h-3.5 w-3.5" aria-hidden="true" />}
         Relance Gmail
       </Button>

@@ -85,10 +85,10 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
           <CardContent className="flex items-center justify-between p-4">
             <div>
               <p className="text-xs font-medium text-slate-500">Documents officiels</p>
-              <p className="text-2xl font-bold text-[#0B3B70]">{totalConventions + totalAttestations}</p>
+              <p className="text-2xl font-bold text-[#0852dd]">{totalConventions + totalAttestations}</p>
             </div>
-            <div className="rounded-lg bg-[#0B3B70]/10 p-2.5">
-              <IconFileCertificate className="h-5 w-5 text-[#0B3B70]" aria-hidden="true" />
+            <div className="rounded-lg bg-[#0852dd]/10 p-2.5">
+              <IconFileCertificate className="h-5 w-5 text-[#0852dd]" aria-hidden="true" />
             </div>
           </CardContent>
         </Card>
@@ -118,7 +118,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
           <CardContent className="flex items-center justify-between p-4">
             <div>
               <p className="text-xs font-medium text-slate-500">Conventions / Attestations</p>
-              <p className="text-2xl font-bold text-[#0B3B70]">
+              <p className="text-2xl font-bold text-[#0852dd]">
                 {totalConventions} <span className="text-sm font-medium text-slate-400">/</span> {totalAttestations}
               </p>
             </div>
@@ -141,7 +141,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
               key={t.key}
               href={`/documents?tab=${t.key}${status !== "ALL" ? `&status=${params.status}` : ""}${q ? `&q=${encodeURIComponent(q)}` : ""}`}
               className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
-                active ? "border-[#0B3B70] bg-[#0B3B70] text-white" : "border-slate-200 bg-white text-slate-600 hover:border-[#0B3B70]/40"
+                active ? "border-[#0852dd] bg-[#0852dd] text-white" : "border-slate-200 bg-white text-slate-600 hover:border-[#0852dd]/40"
               }`}
             >
               {t.label}
@@ -180,7 +180,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
             name="q"
             defaultValue={q}
             placeholder={tab === "conventions" ? "Référence, étudiant, entreprise…" : "Référence, stagiaire, entreprise…"}
-            className="h-9 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm outline-none transition focus:border-[#0B3B70] focus:ring-2 focus:ring-[#0B3B70]/25"
+            className="h-9 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm outline-none transition focus:border-[#0852dd] focus:ring-2 focus:ring-[#0852dd]/25"
           />
         </form>
       </div>
@@ -188,7 +188,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
       {/* Tableau des documents */}
       <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm">
         <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-semibold text-[#0B3B70]">
+          <CardTitle className="text-sm font-semibold text-[#0852dd]">
             {tab === "conventions" ? "Conventions de stage officielles" : "Attestations de stage officielles"}
           </CardTitle>
           <CardDescription className="text-xs">

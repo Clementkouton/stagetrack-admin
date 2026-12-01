@@ -65,7 +65,7 @@ export default async function EntreprisesPage({ searchParams }: { searchParams: 
               key={t.key}
               href={href}
               className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
-                active ? "border-[#0B3B70] bg-[#0B3B70] text-white" : "border-slate-200 bg-white text-slate-600 hover:border-[#0B3B70]/40"
+                active ? "border-[#0852dd] bg-[#0852dd] text-white" : "border-slate-200 bg-white text-slate-600 hover:border-[#0852dd]/40"
               }`}
             >
               <t.icon className="h-4 w-4" aria-hidden="true" />
@@ -80,7 +80,7 @@ export default async function EntreprisesPage({ searchParams }: { searchParams: 
             name="q"
             defaultValue={q}
             placeholder={tab === "entreprises" ? "Rechercher une entreprise…" : "Rechercher une offre…"}
-            className="h-9 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm outline-none transition focus:border-[#0B3B70] focus:ring-2 focus:ring-[#0B3B70]/25"
+            className="h-9 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm outline-none transition focus:border-[#0852dd] focus:ring-2 focus:ring-[#0852dd]/25"
           />
         </form>
       </div>

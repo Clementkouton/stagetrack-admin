@@ -13,7 +13,7 @@ type SearchParams = Promise<{ q?: string; level?: string; uni?: string; filiere?
 
 const MENTION_STYLES: Record<string, string> = {
   "Très Bien": "bg-[#D9F2B4]/60 text-[#166534] border border-[#D9F2B4]",
-  Bien: "bg-[#0B3B70]/10 text-[#0B3B70] border border-[#0B3B70]/30",
+  Bien: "bg-[#0852dd]/10 text-[#0852dd] border border-[#0852dd]/30",
   "Assez Bien": "bg-[#B8A02E]/15 text-[#8A7414] border border-[#B8A02E]/40",
   Passable: "bg-slate-100 text-slate-600 border border-slate-200",
 };
@@ -85,7 +85,7 @@ export default async function BibliothequePage({ searchParams }: { searchParams:
       key={key}
       href={`/bibliotheque?${extra}`}
       className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition ${
-        active ? "border-[#0B3B70] bg-[#0B3B70] text-white" : "border-slate-200 bg-white text-slate-600 hover:border-[#0B3B70]/40"
+        active ? "border-[#0852dd] bg-[#0852dd] text-white" : "border-slate-200 bg-white text-slate-600 hover:border-[#0852dd]/40"
       }`}
     >
       {label}
@@ -104,12 +104,12 @@ export default async function BibliothequePage({ searchParams }: { searchParams:
       <form action="/bibliotheque" className="mb-4 flex flex-col gap-3 lg:flex-row lg:items-center">
         <input type="hidden" name="level" value={level} />
         <div className="relative flex-1">
-          <IconSearch className="pointer-events-none absolute left-3.5 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-[#0B3B70]/60" aria-hidden="true" />
+          <IconSearch className="pointer-events-none absolute left-3.5 top-1/2 h-4.5 w-4.5 -translate-y-1/2 text-[#0852dd]/60" aria-hidden="true" />
           <input
             name="q"
             defaultValue={q}
             placeholder="Rechercher par thème, auteur, encadreur ou entreprise d'accueil…"
-            className="h-11 w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3 text-sm outline-none transition focus:border-[#0B3B70] focus:ring-2 focus:ring-[#0B3B70]/25"
+            className="h-11 w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3 text-sm outline-none transition focus:border-[#0852dd] focus:ring-2 focus:ring-[#0852dd]/25"
           />
         </div>
         {[
@@ -121,7 +121,7 @@ export default async function BibliothequePage({ searchParams }: { searchParams:
             key={select.name}
             name={select.name}
             defaultValue={select.value}
-            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-600 outline-none transition focus:border-[#0B3B70]"
+            className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-600 outline-none transition focus:border-[#0852dd]"
             aria-label={`Filtre ${select.name}`}
           >
             <option value="TOUS">{select.name === "uni" ? "Tous établissements" : select.name === "filiere" ? "Toutes filières" : "Toutes années"}</option>
@@ -132,7 +132,7 @@ export default async function BibliothequePage({ searchParams }: { searchParams:
             ))}
           </select>
         ))}
-        <button type="submit" className="h-11 rounded-xl bg-[#0B3B70] px-5 text-sm font-semibold text-white transition hover:bg-[#082A52]">
+        <button type="submit" className="h-11 rounded-xl bg-[#0852dd] px-5 text-sm font-semibold text-white transition hover:bg-[#082A52]">
           Rechercher
         </button>
       </form>
@@ -157,7 +157,7 @@ export default async function BibliothequePage({ searchParams }: { searchParams:
             <Card key={intern.id} className={`flex flex-col rounded-xl border-slate-200/80 bg-white shadow-sm transition hover:shadow-md ${!intern.publishedInLibrary ? "opacity-75" : ""}`}>
               <CardHeader className="pb-2">
                 <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-                  <Badge variant="outline" className="rounded-full border-[#0B3B70]/40 text-[10px] font-semibold text-[#0B3B70]">
+                  <Badge variant="outline" className="rounded-full border-[#0852dd]/40 text-[10px] font-semibold text-[#0852dd]">
                     {studentLevel}
                   </Badge>
                   {intern.department ? (
@@ -177,20 +177,20 @@ export default async function BibliothequePage({ searchParams }: { searchParams:
               <CardContent className="flex flex-1 flex-col justify-between gap-3">
                 <div className="space-y-1.5 text-[11px] text-slate-600">
                   <p className="flex items-center gap-1.5">
-                    <IconUser className="h-3.5 w-3.5 text-[#0B3B70]/70" aria-hidden="true" />
+                    <IconUser className="h-3.5 w-3.5 text-[#0852dd]/70" aria-hidden="true" />
                     <span className="font-semibold text-slate-700">{intern.name}</span>
                     <span className="text-slate-400">({intern.matricule})</span>
                   </p>
                   <p className="flex items-center gap-1.5">
-                    <IconSchool className="h-3.5 w-3.5 text-[#0B3B70]/70" aria-hidden="true" />
+                    <IconSchool className="h-3.5 w-3.5 text-[#0852dd]/70" aria-hidden="true" />
                     Encadreur : <span className="font-medium">{intern.thesisSupervisor?.user.fullName ?? "Non renseigné"}</span>
                   </p>
                   <p className="flex items-center gap-1.5">
-                    <IconBuilding className="h-3.5 w-3.5 text-[#0B3B70]/70" aria-hidden="true" />
+                    <IconBuilding className="h-3.5 w-3.5 text-[#0852dd]/70" aria-hidden="true" />
                     Entreprise d&apos;accueil : <span className="font-medium">{intern.company.name}</span>
                   </p>
                   <p className="flex items-center gap-1.5">
-                    <IconTrophy className="h-3.5 w-3.5 text-[#0B3B70]/70" aria-hidden="true" />
+                    <IconTrophy className="h-3.5 w-3.5 text-[#0852dd]/70" aria-hidden="true" />
                     Soutenu le {formatDate(intern.defenseDate)} {intern.finalDefenseGrade !== null ? `· Note ${intern.finalDefenseGrade.toFixed(1)}/20` : ""}
                   </p>
                 </div>

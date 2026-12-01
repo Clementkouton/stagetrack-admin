@@ -69,7 +69,7 @@ export function TicketReplySheet({ ticket, disabled }: { ticket: TicketRow; disa
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 text-xs font-medium text-slate-500 transition hover:border-[#0B3B70]/50 hover:text-[#0B3B70]"
+        className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 text-xs font-medium text-slate-500 transition hover:border-[#0852dd]/50 hover:text-[#0852dd]"
         title="Traiter ce ticket"
       >
         Traiter
@@ -77,7 +77,7 @@ export function TicketReplySheet({ ticket, disabled }: { ticket: TicketRow; disa
       </SheetTrigger>
       <SheetContent className="w-full sm:max-w-lg">
         <SheetHeader>
-          <SheetTitle className="text-[#0B3B70]">{ticket.subject}</SheetTitle>
+          <SheetTitle className="text-[#0852dd]">{ticket.subject}</SheetTitle>
           <SheetDescription className="text-xs">
             {ticket.senderName} ({ticket.senderEmail}) · {ticket.createdAt}
           </SheetDescription>
@@ -120,7 +120,7 @@ export function TicketReplySheet({ ticket, disabled }: { ticket: TicketRow; disa
                   Marquer résolu après envoi
                 </Label>
               </div>
-              <Button size="sm" className="gap-1.5 bg-[#0B3B70] hover:bg-[#082A52]" disabled={pending || reply.trim().length < 10} onClick={submit}>
+              <Button size="sm" className="gap-1.5 bg-[#0852dd] hover:bg-[#082A52]" disabled={pending || reply.trim().length < 10} onClick={submit}>
                 {pending ? <Loader2Icon className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <MailIcon className="h-3.5 w-3.5" aria-hidden="true" />}
                 Envoyer la réponse
               </Button>

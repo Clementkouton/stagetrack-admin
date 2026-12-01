@@ -91,7 +91,7 @@ export default async function MaintenancePage() {
 
           <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm">
             <CardHeader className="pb-3">
-              <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#0B3B70]">
+                <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#0852dd]">
                 <IconSpeakerphone className="h-4 w-4" aria-hidden="true" /> Diffusion de Notification / E-mail ciblé
               </CardTitle>
               <CardDescription className="text-xs">

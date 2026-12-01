@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 type SearchParams = Promise<{ q?: string; role?: string; status?: string }>;
 
 const ROLE_LABELS: Record<string, { label: string; classes: string }> = {
-  STUDENT: { label: "Étudiant", classes: "bg-[#0B3B70]/10 text-[#0B3B70]" },
+  STUDENT: { label: "Étudiant", classes: "bg-[#0852dd]/10 text-[#0852dd]" },
   COMPANY: { label: "Entreprise", classes: "bg-[#B8A02E]/15 text-[#8A7414]" },
   UNIVERSITY: { label: "Université", classes: "bg-purple-100 text-purple-700" },
   ADMIN: { label: "Admin", classes: "bg-slate-200 text-slate-700" },
@@ -98,7 +98,7 @@ export default async function UtilisateursPage({ searchParams }: { searchParams:
             name="q"
             defaultValue={q}
             placeholder="Nom, e-mail, matricule, entreprise…"
-            className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm outline-none transition focus:border-[#0B3B70] focus:ring-2 focus:ring-[#0B3B70]/25"
+            className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm outline-none transition focus:border-[#0852dd] focus:ring-2 focus:ring-[#0852dd]/25"
           />
         </form>
         <div className="flex flex-wrap gap-2">
@@ -110,7 +110,7 @@ export default async function UtilisateursPage({ searchParams }: { searchParams:
                 key={t.key}
                 href={href}
                 className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
-                  active ? "border-[#0B3B70] bg-[#0B3B70] text-white" : "border-slate-200 bg-white text-slate-600 hover:border-[#0B3B70]/40"
+                  active ? "border-[#0852dd] bg-[#0852dd] text-white" : "border-slate-200 bg-white text-slate-600 hover:border-[#0852dd]/40"
                 }`}
               >
                 {t.label}

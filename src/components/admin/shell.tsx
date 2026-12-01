@@ -117,7 +117,7 @@ export function AdminShell({ adminName, adminEmail, adminRole, maintenanceActive
   return (
     <SidebarProvider>
       <Sidebar collapsible="icon" className="border-none">
-        <SidebarHeader className="border-b border-white/10 bg-[#0B3B70] py-4">
+        <SidebarHeader className="border-b border-white/10 bg-[#0852dd] py-4">
           <div className="flex items-center gap-2.5 px-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white shadow-sm">
               <Image src="/branding/logo-icon.svg" alt="Logo StageTrack" width={34} height={34} className="object-contain" />
@@ -137,7 +137,7 @@ export function AdminShell({ adminName, adminEmail, adminRole, maintenanceActive
           </div>
         </SidebarHeader>
 
-        <SidebarContent className="bg-[#0B3B70] admin-scroll">
+        <SidebarContent className="bg-[#0852dd] admin-scroll">
           {NAV_GROUPS.map((group) => (
             <SidebarGroup key={group.label}>
               <SidebarGroupLabel className="text-[10px] font-semibold uppercase tracking-wider text-[#6E8DB4]">
@@ -167,7 +167,7 @@ export function AdminShell({ adminName, adminEmail, adminRole, maintenanceActive
           ))}
         </SidebarContent>
 
-        <SidebarFooter className="border-t border-white/10 bg-[#0B3B70]">
+        <SidebarFooter className="border-t border-white/10 bg-[#0852dd]">
           <div className="flex items-center gap-2 px-3 py-3 group-data-[collapsible=icon]:hidden">
             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#11457F] text-xs font-bold text-[#D9F2B4]">
               {adminName
@@ -196,9 +196,9 @@ export function AdminShell({ adminName, adminEmail, adminRole, maintenanceActive
 
       <SidebarInset className="bg-[#F8FAFC]">
         <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-slate-200/80 bg-white/90 px-4 backdrop-blur md:px-6">
-          <SidebarTrigger className="text-slate-500 hover:text-[#0B3B70]" aria-label="Basculer la barre latérale" />
+          <SidebarTrigger className="text-slate-500 hover:text-[#0852dd]" aria-label="Basculer la barre latérale" />
           <div className="h-5 w-px bg-slate-200" aria-hidden="true" />
-          <h1 className="truncate text-sm font-semibold text-[#0B3B70]">{currentTitle}</h1>
+          <h1 className="truncate text-sm font-semibold text-[#0852dd]">{currentTitle}</h1>
           <div className="ml-auto flex items-center gap-3">
             {maintenanceActive ? (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-2.5 py-1 text-[11px] font-semibold text-red-700">

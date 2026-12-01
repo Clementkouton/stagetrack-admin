@@ -40,7 +40,7 @@ export async function resolveIncidentAction(incidentId: string, decision: string
   const subject = `Arbitrage StageTrack — incident sur le stage de ${incident.internship.name}`;
   const html = `<p>Bonjour,</p>
   <p>Le centre de supervision StageTrack a arbitré l'incident signalé par <strong>${incident.reportedByName}</strong> concernant le stage de <strong>${incident.internship.name}</strong> (${incident.internship.position}) chez <strong>${incident.internship.company.name}</strong>.</p>
-  <p style="background:#F8FAFC;border-left:3px solid #0B3B70;padding:12px 14px"><strong>Décision d'arbitrage :</strong><br/>${cleanDecision}</p>
+  <p style="background:#F8FAFC;border-left:3px solid #0852dd;padding:12px 14px"><strong>Décision d'arbitrage :</strong><br/>${cleanDecision}</p>
   <p>Les parties concernées sont invitées à appliquer cette décision et à documenter les suites dans la plateforme.</p>
   <p style="color:#64748b">Arbitrage rendu le ${formatDateTime(new Date())} par ${admin.fullName} — Centre de Supervision &amp; Gouvernance.</p>`;
 

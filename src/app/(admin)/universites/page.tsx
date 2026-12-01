@@ -64,7 +64,7 @@ export default async function UniversitesPage() {
             <CardHeader className="pb-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0B3B70] text-sm font-bold text-[#D9F2B4]" aria-hidden="true">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0852dd] text-sm font-bold text-[#D9F2B4]" aria-hidden="true">
                     {uni.acronym.slice(0, 5)}
                   </span>
                   <div>
@@ -91,7 +91,7 @@ export default async function UniversitesPage() {
                   { label: "Départements", value: uni.departments.length, icon: IconSchool },
                 ].map((stat) => (
                   <div key={stat.label} className="flex items-center gap-2 rounded-lg border border-slate-100 bg-slate-50/60 p-2.5">
-                    <stat.icon className="h-4 w-4 text-[#0B3B70]" aria-hidden="true" />
+                    <stat.icon className="h-4 w-4 text-[#0852dd]" aria-hidden="true" />
                     <div>
                       <p className="text-sm font-bold text-slate-700">{stat.value}</p>
                       <p className="text-[10px] text-slate-400">{stat.label}</p>
@@ -120,7 +120,7 @@ export default async function UniversitesPage() {
                   </p>
                   <div className="mt-1.5 flex flex-wrap gap-1">
                     {uni.matricules.samples.map((m) => (
-                      <code key={m.matricule} className="rounded bg-white px-1.5 py-0.5 text-[10px] font-mono text-[#0B3B70] ring-1 ring-slate-200">
+                      <code key={m.matricule} className="rounded bg-white px-1.5 py-0.5 text-[10px] font-mono text-[#0852dd] ring-1 ring-slate-200">
                         {m.matricule}
                       </code>
                     ))}

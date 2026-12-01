@@ -91,7 +91,7 @@ export function ConfigTextEditor({
       </div>
       <Textarea rows={3} value={text} disabled={disabled} onChange={(event) => setText(event.target.value)} placeholder={placeholder} />
       <div className="flex justify-end">
-        <Button size="sm" className="bg-[#0B3B70] hover:bg-[#082A52]" disabled={pending || disabled} onClick={save}>
+        <Button size="sm" className="bg-[#0852dd] hover:bg-[#082A52]" disabled={pending || disabled} onClick={save}>
           {pending ? <Loader2Icon className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : null}
           Enregistrer le texte
         </Button>
@@ -141,7 +141,7 @@ export function BroadcastForm({ disabled }: { disabled: boolean }) {
               disabled={disabled}
               onClick={() => setTarget(option.key as "ALL" | "STUDENTS" | "COMPANIES" | "UNIVERSITIES")}
               className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
-                target === option.key ? "border-[#0B3B70] bg-[#0B3B70] text-white" : "border-slate-200 bg-white text-slate-600 hover:border-[#0B3B70]/40"
+                target === option.key ? "border-[#0852dd] bg-[#0852dd] text-white" : "border-slate-200 bg-white text-slate-600 hover:border-[#0852dd]/40"
               }`}
             >
               {option.label}
@@ -160,7 +160,7 @@ export function BroadcastForm({ disabled }: { disabled: boolean }) {
           disabled={disabled}
           onChange={(event) => setTitle(event.target.value)}
           placeholder="Ex : Ouverture officielle de la campagne de stages 2026-2027"
-          className="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm outline-none transition focus:border-[#0B3B70] focus:ring-2 focus:ring-[#0B3B70]/25"
+          className="h-10 w-full rounded-lg border border-slate-300 px-3 text-sm outline-none transition focus:border-[#0852dd] focus:ring-2 focus:ring-[#0852dd]/25"
         />
       </div>
 
@@ -185,7 +185,7 @@ export function BroadcastForm({ disabled }: { disabled: boolean }) {
             Envoyer également un e-mail Gmail aux utilisateurs ciblés
           </Label>
         </div>
-        <Button type="submit" className="bg-[#0B3B70] hover:bg-[#082A52]" disabled={pending || disabled || title.trim().length < 5 || message.trim().length < 10}>
+        <Button type="submit" className="bg-[#0852dd] hover:bg-[#082A52]" disabled={pending || disabled || title.trim().length < 5 || message.trim().length < 10}>
           {pending ? <Loader2Icon className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
           Diffuser maintenant
         </Button>

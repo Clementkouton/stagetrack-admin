@@ -20,7 +20,7 @@ export function LogDetailSheet({ title, fields, details, metadata, ipAddress }: 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:border-[#0B3B70]/50 hover:text-[#0B3B70]"
+        className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 text-slate-500 transition hover:border-[#0852dd]/50 hover:text-[#0852dd]"
         title="Afficher le détail"
       >
         <EyeIcon className="h-4 w-4" aria-hidden="true" />
@@ -28,7 +28,7 @@ export function LogDetailSheet({ title, fields, details, metadata, ipAddress }: 
       </SheetTrigger>
       <SheetContent className="w-full sm:max-w-md">
         <SheetHeader>
-          <SheetTitle className="text-[#0B3B70]">{title}</SheetTitle>
+          <SheetTitle className="text-[#0852dd]">{title}</SheetTitle>
           <SheetDescription className="text-xs">Détail complet de l&apos;entrée, métadonnées techniques et adresse IP.</SheetDescription>
         </SheetHeader>
         <ScrollArea className="h-[calc(100vh-8rem)] pr-4">

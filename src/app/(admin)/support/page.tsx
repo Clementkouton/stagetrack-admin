@@ -84,7 +84,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Sear
               key={s.key}
               href={href}
               className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
-                active ? "border-[#0B3B70] bg-[#0B3B70] text-white" : "border-slate-200 bg-white text-slate-600 hover:border-[#0B3B70]/40"
+                active ? "border-[#0852dd] bg-[#0852dd] text-white" : "border-slate-200 bg-white text-slate-600 hover:border-[#0852dd]/40"
               }`}
             >
               {s.label}

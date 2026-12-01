@@ -40,13 +40,13 @@ export function CreateAdminDialog({ disabled }: { disabled: boolean }) {
 
   return (
     <>
-      <Button size="sm" className="gap-1.5 bg-[#0B3B70] text-white hover:bg-[#082A52]" disabled={disabled} onClick={() => setOpen(true)}>
+      <Button size="sm" className="gap-1.5 bg-[#0852dd] text-white hover:bg-[#082A52]" disabled={disabled} onClick={() => setOpen(true)}>
         <UserPlusIcon className="h-4 w-4" aria-hidden="true" /> Nouvel administrateur
       </Button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle className="text-[#0B3B70]">Créer un compte administrateur</DialogTitle>
+            <DialogTitle className="text-[#0852dd]">Créer un compte administrateur</DialogTitle>
             <DialogDescription>
               Le mot de passe est haché via scrypt natif. L&apos;accès est 100 % isolé de la table User du portail principal.
             </DialogDescription>
@@ -81,7 +81,7 @@ export function CreateAdminDialog({ disabled }: { disabled: boolean }) {
               <Button type="button" variant="outline" onClick={() => setOpen(false)}>
                 Annuler
               </Button>
-              <Button type="submit" className="bg-[#0B3B70] hover:bg-[#082A52]" disabled={pending}>
+              <Button type="submit" className="bg-[#0852dd] hover:bg-[#082A52]" disabled={pending}>
                 {pending ? <Loader2Icon className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
                 Créer le compte
               </Button>

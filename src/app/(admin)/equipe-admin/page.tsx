@@ -74,7 +74,7 @@ export default async function EquipeAdminPage() {
 
       <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm">
         <CardHeader className="pb-2">
-          <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#0B3B70]">
+          <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#0852dd]">
             <IconHistory className="h-4 w-4" aria-hidden="true" /> Journal d&apos;Audit — traçabilité immuable
           </CardTitle>
           <CardDescription className="text-xs">
@@ -112,7 +112,7 @@ export default async function EquipeAdminPage() {
                       </div>
                     </TableCell>
                     <TableCell>
-                      <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-[#0B3B70]">{entry.action}</code>
+                      <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-[#0852dd]">{entry.action}</code>
                     </TableCell>
                     <TableCell className="max-w-52 truncate text-xs text-slate-600" title={entry.targetSummary}>
                       {entry.targetSummary}

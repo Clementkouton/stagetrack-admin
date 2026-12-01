@@ -92,7 +92,7 @@ export default async function MonitoringIaPage() {
             </Badge>
             <a
               href="/api/admin/export/monitoring"
-              className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#0B3B70] px-3 text-sm font-medium text-white transition hover:bg-[#082A52]"
+              className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#0852dd] px-3 text-sm font-medium text-white transition hover:bg-[#082A52]"
             >
               <IconFileExport className="h-4 w-4" aria-hidden="true" /> Export CSV IA
             </a>
@@ -110,7 +110,7 @@ export default async function MonitoringIaPage() {
       <div className="mb-6 grid gap-4 lg:grid-cols-2">
         <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm">
           <CardHeader className="pb-2">
-            <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#0B3B70]">
+            <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#0852dd]">
               <IconCpu className="h-4 w-4" aria-hidden="true" /> Appels Groq par espace
             </CardTitle>
             <CardDescription className="text-xs">Répartition des requêtes IA : Étudiants, Entreprises, Universités, Admin</CardDescription>
@@ -122,7 +122,7 @@ export default async function MonitoringIaPage() {
 
         <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-semibold text-[#0B3B70]">Consommation par modèle</CardTitle>
+            <CardTitle className="text-sm font-semibold text-[#0852dd]">Consommation par modèle</CardTitle>
             <CardDescription className="text-xs">gpt-oss-120b (tâches complexes) vs gpt-oss-20b (tâches légères) — appels et tokens estimés</CardDescription>
           </CardHeader>
           <CardContent>
@@ -134,7 +134,7 @@ export default async function MonitoringIaPage() {
       <div className="mb-6 grid gap-4 lg:grid-cols-3">
         <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm lg:col-span-2">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-semibold text-[#0B3B70]">Tendance quotidienne (14 jours)</CardTitle>
+            <CardTitle className="text-sm font-semibold text-[#0852dd]">Tendance quotidienne (14 jours)</CardTitle>
             <CardDescription className="text-xs">Volume d&apos;appels et échecs détectés (timeout, quota, erreur modèle)</CardDescription>
           </CardHeader>
           <CardContent>
@@ -143,7 +143,7 @@ export default async function MonitoringIaPage() {
         </Card>
         <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-semibold text-[#0B3B70]">Indicateurs clés IA</CardTitle>
+            <CardTitle className="text-sm font-semibold text-[#0852dd]">Indicateurs clés IA</CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
             {[
@@ -154,7 +154,7 @@ export default async function MonitoringIaPage() {
             ].map(([label, value]) => (
               <div key={label} className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50/60 p-3">
                 <span className="text-xs text-slate-500">{label}</span>
-                <span className="text-sm font-bold text-[#0B3B70]">{value}</span>
+                <span className="text-sm font-bold text-[#0852dd]">{value}</span>
               </div>
             ))}
           </CardContent>
@@ -165,7 +165,7 @@ export default async function MonitoringIaPage() {
       <div className="grid gap-4 lg:grid-cols-2">
         <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm">
           <CardHeader className="pb-2">
-            <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#0B3B70]">
+            <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#0852dd]">
               <IconTrophy className="h-4 w-4" aria-hidden="true" /> Top entreprises recruteuses
             </CardTitle>
             <CardDescription className="text-xs">Entreprises accueillant le plus de stagiaires sur la plateforme nationale</CardDescription>
@@ -190,7 +190,7 @@ export default async function MonitoringIaPage() {
                     </TableCell>
                     <TableCell className="text-xs text-slate-500">{company.sector}</TableCell>
                     <TableCell className="text-center text-xs">{company._count.offers}</TableCell>
-                    <TableCell className="text-center text-xs font-bold text-[#0B3B70]">{company._count.interns}</TableCell>
+                    <TableCell className="text-center text-xs font-bold text-[#0852dd]">{company._count.interns}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
@@ -200,7 +200,7 @@ export default async function MonitoringIaPage() {
 
         <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm">
           <CardHeader className="pb-2">
-            <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#0B3B70]">
+            <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#0852dd]">
               <IconTrendingUp className="h-4 w-4" aria-hidden="true" /> Insertion par université &amp; ville
             </CardTitle>
             <CardDescription className="text-xs">Taux d&apos;embauche post-stage (stagiaires marqués « vivier » / stages terminés)</CardDescription>

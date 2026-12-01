@@ -62,13 +62,13 @@ export default function LoginPage() {
               className="h-auto w-52 object-contain"
               priority
             />
-            <h1 className="mt-4 text-xl font-bold text-[#0B3B70]">StageTrack Control</h1>
+            <h1 className="mt-4 text-xl font-bold text-[#0852dd]">StageTrack Control</h1>
             <p className="mt-1 text-xs text-slate-500">Centre de Supervision &amp; Gouvernance</p>
           </div>
 
           <div className="rounded-xl border border-slate-200/80 bg-white p-8 shadow-sm">
             <div className="mb-6 space-y-1.5">
-              <h2 className="text-lg font-bold text-[#0B3B70]">Accès réservé aux administrateurs</h2>
+              <h2 className="text-lg font-bold text-[#0852dd]">Accès réservé aux administrateurs</h2>
               <p className="text-sm text-slate-500">
                 Authentification 100 % isolée du portail principal — comptes SuperAdmin actifs uniquement.
               </p>
@@ -95,7 +95,7 @@ export default function LoginPage() {
 
           <p className="mt-6 text-center text-xs text-slate-400">
             Portail principal StageTrack ?{" "}
-            <Link href="/" className="font-medium text-[#0B3B70] hover:underline">
+            <Link href="/" className="font-medium text-[#0852dd] hover:underline">
               Revenir à l&apos;application publique
             </Link>
           </p>

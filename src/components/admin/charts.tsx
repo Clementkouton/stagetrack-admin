@@ -18,7 +18,7 @@ import {
   YAxis,
 } from "recharts";
 
-const NAVY = "#0B3B70";
+const NAVY = "#0852dd";
 const NAVY_LIGHT = "#1D5CA8";
 const GOLD = "#B8A02E";
 const LIME = "#86C55B";

@@ -118,7 +118,7 @@ export default async function LogsPage({ searchParams }: { searchParams: SearchP
         actions={
           <a
             href={`/api/admin/export/logs?tab=${tab}&period=${period}${q ? `&q=${encodeURIComponent(q)}` : ""}`}
-            className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#0B3B70] px-3 text-sm font-medium text-white transition hover:bg-[#082A52]"
+            className="inline-flex h-9 items-center gap-2 rounded-lg bg-[#0852dd] px-3 text-sm font-medium text-white transition hover:bg-[#082A52]"
           >
             <IconFileExport className="h-4 w-4" aria-hidden="true" />
             Export CSV
@@ -136,8 +136,8 @@ export default async function LogsPage({ searchParams }: { searchParams: SearchP
               href={buildTabHref({ tab: t.key, q, period })}
               className={`${TAB_STYLES} ${
                 active
-                  ? "border-[#0B3B70] bg-[#0B3B70] text-white"
-                  : "border-slate-200 bg-white text-slate-600 hover:border-[#0B3B70]/40 hover:text-[#0B3B70]"
+                ? "border-[#0852dd] bg-[#0852dd] text-white"
+                : "border-slate-200 bg-white text-slate-600 hover:border-[#0852dd]/40 hover:text-[#0852dd]"
               }`}
             >
               {t.label}
@@ -159,7 +159,7 @@ export default async function LogsPage({ searchParams }: { searchParams: SearchP
             name="q"
             defaultValue={q}
             placeholder="Rechercher par nom, e-mail, action…"
-            className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm outline-none transition focus:border-[#0B3B70] focus:ring-2 focus:ring-[#0B3B70]/25"
+            className="h-10 w-full rounded-lg border border-slate-300 bg-white pl-9 pr-3 text-sm outline-none transition focus:border-[#0852dd] focus:ring-2 focus:ring-[#0852dd]/25"
           />
         </form>
         <div className="flex flex-wrap gap-2">
@@ -217,7 +217,7 @@ export default async function LogsPage({ searchParams }: { searchParams: SearchP
                         </div>
                       </TableCell>
                       <TableCell>
-                        <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-[#0B3B70]">{entry.action}</code>
+                        <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-[#0852dd]">{entry.action}</code>
                       </TableCell>
                       <TableCell className="max-w-56 truncate text-xs text-slate-600" title={entry.targetSummary}>
                         {entry.targetSummary}
@@ -271,12 +271,12 @@ export default async function LogsPage({ searchParams }: { searchParams: SearchP
                         </div>
                       </TableCell>
                       <TableCell>
-                        <span className="rounded-full bg-[#0B3B70]/10 px-2 py-0.5 text-[10px] font-semibold text-[#0B3B70]">
+                        <span className="rounded-full bg-[#0852dd]/10 px-2 py-0.5 text-[10px] font-semibold text-[#0852dd]">
                           {LOG_CATEGORY_LABELS[log.category]}
                         </span>
                       </TableCell>
                       <TableCell>
-                        <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-[#0B3B70]">{log.action}</code>
+                        <code className="rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-[#0852dd]">{log.action}</code>
                       </TableCell>
                       <TableCell className="max-w-72 truncate text-xs text-slate-600" title={log.description}>
                         {log.description}
@@ -325,8 +325,8 @@ export default async function LogsPage({ searchParams }: { searchParams: SearchP
                 href={href}
                 className={`flex h-8 min-w-8 items-center justify-center rounded-lg border px-2 text-xs font-medium ${
                   p === page
-                    ? "border-[#0B3B70] bg-[#0B3B70] text-white"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-[#0B3B70]/40"
+                  ? "border-[#0852dd] bg-[#0852dd] text-white"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-[#0852dd]/40"
                 }`}
               >
                 {p}

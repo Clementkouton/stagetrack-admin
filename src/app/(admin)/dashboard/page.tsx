@@ -47,7 +47,7 @@ function HealthPill({ status, extra }: { status: HealthStatus; extra?: string })
 }
 
 const CATEGORY_BADGE_CLASSES: Record<string, string> = {
-  STUDENT: "bg-[#0B3B70]/10 text-[#0B3B70]",
+  STUDENT: "bg-[#0852dd]/10 text-[#0852dd]",
   COMPANY_ADMIN: "bg-[#B8A02E]/15 text-[#8A7414]",
   TUTOR: "bg-emerald-100 text-emerald-700",
   UNIVERSITY_ADMIN: "bg-purple-100 text-purple-700",
@@ -130,7 +130,7 @@ export default async function DashboardPage() {
         <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm">
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center gap-2 text-sm font-semibold text-slate-600">
-              <IconDatabase className="h-4 w-4 text-[#0B3B70]" aria-hidden="true" /> PostgreSQL / Neon
+              <IconDatabase className="h-4 w-4 text-[#0852dd]" aria-hidden="true" /> PostgreSQL / Neon
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
@@ -142,7 +142,7 @@ export default async function DashboardPage() {
         <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm">
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center gap-2 text-sm font-semibold text-slate-600">
-              <IconApi className="h-4 w-4 text-[#0B3B70]" aria-hidden="true" /> Groq API (IA)
+              <IconApi className="h-4 w-4 text-[#0852dd]" aria-hidden="true" /> Groq API (IA)
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
@@ -156,7 +156,7 @@ export default async function DashboardPage() {
         <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm">
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center gap-2 text-sm font-semibold text-slate-600">
-              <IconMail className="h-4 w-4 text-[#0B3B70]" aria-hidden="true" /> Gmail SMTP (Nodemailer)
+              <IconMail className="h-4 w-4 text-[#0852dd]" aria-hidden="true" /> Gmail SMTP (Nodemailer)
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
@@ -168,7 +168,7 @@ export default async function DashboardPage() {
         <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm">
           <CardHeader className="pb-2">
             <CardTitle className="flex items-center gap-2 text-sm font-semibold text-slate-600">
-              <IconServerCog className="h-4 w-4 text-[#0B3B70]" aria-hidden="true" /> Mode d&apos;exploitation
+              <IconServerCog className="h-4 w-4 text-[#0852dd]" aria-hidden="true" /> Mode d&apos;exploitation
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-2">
@@ -202,7 +202,7 @@ export default async function DashboardPage() {
       <div className="mb-6 grid gap-4 lg:grid-cols-2">
         <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-semibold text-[#0B3B70]">Évolution des inscriptions par profil</CardTitle>
+            <CardTitle className="text-sm font-semibold text-[#0852dd]">Évolution des inscriptions par profil</CardTitle>
             <CardDescription className="text-xs">Nouveaux comptes sur les 6 derniers mois (Étudiants, Entreprises, Universités)</CardDescription>
           </CardHeader>
           <CardContent>
@@ -212,7 +212,7 @@ export default async function DashboardPage() {
 
         <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm">
           <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-semibold text-[#0B3B70]">Répartition des stages par université</CardTitle>
+            <CardTitle className="text-sm font-semibold text-[#0852dd]">Répartition des stages par université</CardTitle>
             <CardDescription className="text-xs">Stages totaux et stages terminés par établissement partenaire</CardDescription>
           </CardHeader>
           <CardContent>
@@ -225,7 +225,7 @@ export default async function DashboardPage() {
       <div className="grid gap-4 lg:grid-cols-5">
         <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm lg:col-span-3">
           <CardHeader className="pb-2">
-            <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#0B3B70]">
+            <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#0852dd]">
               <IconActivity className="h-4 w-4" aria-hidden="true" /> Derniers journaux d&apos;activité
             </CardTitle>
             <CardDescription className="text-xs">Flux multi-acteurs temps réel (toutes catégories)</CardDescription>
@@ -248,7 +248,7 @@ export default async function DashboardPage() {
 
         <Card className="rounded-xl border-slate-200/80 bg-white shadow-sm lg:col-span-2">
           <CardHeader className="pb-2">
-            <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#0B3B70]">
+            <CardTitle className="flex items-center gap-2 text-sm font-semibold text-[#0852dd]">
               <IconWorldWww className="h-4 w-4" aria-hidden="true" /> Audit administration
             </CardTitle>
             <CardDescription className="text-xs">5 dernières actions administrateurs (traçabilité immuable)</CardDescription>

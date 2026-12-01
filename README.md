@@ -4,7 +4,7 @@ Plateforme d'administration **séparée** du portail national de stages StageTra
 Connectée à la **même base PostgreSQL / Neon** que StageTrack, elle assure la supervision des acteurs,
 la gouvernance des contenus, la traçabilité complète et la maintenance globale de l'écosystème.
 
-> Palette institutionnelle **Bleu Marine `#0B3B70`** inspirée de rapports.insti.edu.bj,
+> Palette institutionnelle **Bleu Marine `#0852dd`** inspirée de rapports.insti.edu.bj,
 > accents **Vert Sauge `#D9F2B4`** (texte `#166534`) et **Or Académique `#B8A02E`**,
 > arrière-plan **Gris clair `#F8FAFC`**, cartes blanches `rounded-xl` bordées `slate-200/80`.
 
