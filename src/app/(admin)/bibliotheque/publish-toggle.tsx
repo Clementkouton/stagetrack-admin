@@ -29,7 +29,7 @@ export function LibraryPublishToggle({ internId, published, disabled }: { intern
       size="sm"
       variant="outline"
       disabled={pending || disabled}
-      className={`gap-1.5 ${published ? "border-slate-300 text-slate-600 hover:bg-slate-50" : "border-[#166534]/50 text-[#166534] hover:bg-[#D9F2B4]/40"}`}
+      className={`gap-1.5 ${published ? "border-slate-300 text-slate-600 hover:bg-slate-50" : "border-[#27be1a]/50 text-[#27be1a] hover:bg-[#b4f2c4]/40"}`}
       onClick={toggle}
     >
       {pending ? (

@@ -12,9 +12,9 @@ export const dynamic = "force-dynamic";
 type SearchParams = Promise<{ q?: string; level?: string; uni?: string; filiere?: string; annee?: string }>;
 
 const MENTION_STYLES: Record<string, string> = {
-  "Très Bien": "bg-[#D9F2B4]/60 text-[#166534] border border-[#D9F2B4]",
+  "Très Bien": "bg-[#b4f2c4]/60 text-[#27be1a] border border-[#b4f2c4]",
   Bien: "bg-[#0852dd]/10 text-[#0852dd] border border-[#0852dd]/30",
-  "Assez Bien": "bg-[#B8A02E]/15 text-[#8A7414] border border-[#B8A02E]/40",
+  "Assez Bien": "bg-[#35c03c]/15 text-[#089c41] border border-[#35c03c]/40",
   Passable: "bg-slate-100 text-slate-600 border border-slate-200",
 };
 
@@ -161,7 +161,7 @@ export default async function BibliothequePage({ searchParams }: { searchParams:
                     {studentLevel}
                   </Badge>
                   {intern.department ? (
-                    <Badge variant="outline" className="rounded-full border-[#B8A02E]/50 text-[10px] font-semibold text-[#8A7414]">
+                    <Badge variant="outline" className="rounded-full border-[#35c03c]/50 text-[10px] font-semibold text-[#089c41]">
                       {intern.department.code}
                     </Badge>
                   ) : null}

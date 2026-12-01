@@ -96,10 +96,10 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
           <CardContent className="flex items-center justify-between p-4">
             <div>
               <p className="text-xs font-medium text-slate-500">QR Codes actifs</p>
-              <p className="text-2xl font-bold text-[#166534]">{qrTotal}</p>
+              <p className="text-2xl font-bold text-[#27be1a]">{qrTotal}</p>
             </div>
-            <div className="rounded-lg bg-[#D9F2B4]/60 p-2.5">
-              <IconQrcode className="h-5 w-5 text-[#166534]" aria-hidden="true" />
+            <div className="rounded-lg bg-[#b4f2c4]/60 p-2.5">
+              <IconQrcode className="h-5 w-5 text-[#27be1a]" aria-hidden="true" />
             </div>
           </CardContent>
         </Card>
@@ -122,8 +122,8 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
                 {totalConventions} <span className="text-sm font-medium text-slate-400">/</span> {totalAttestations}
               </p>
             </div>
-            <div className="rounded-lg bg-[#B8A02E]/10 p-2.5">
-              <IconShieldHalf className="h-5 w-5 text-[#8A7414]" aria-hidden="true" />
+            <div className="rounded-lg bg-[#35c03c]/10 p-2.5">
+              <IconShieldHalf className="h-5 w-5 text-[#089c41]" aria-hidden="true" />
             </div>
           </CardContent>
         </Card>
@@ -163,7 +163,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
               key={f.key}
               href={`/documents?tab=${tab}&status=${f.key === "ALL" ? "" : f.key}${q ? `&q=${encodeURIComponent(q)}` : ""}`}
               className={`rounded-full border px-3 py-1 text-[11px] font-medium transition ${
-                active ? "border-[#B8A02E] bg-[#B8A02E]/10 text-[#8A7414]" : "border-slate-200 bg-white text-slate-500 hover:border-[#B8A02E]/40"
+                active ? "border-[#35c03c] bg-[#35c03c]/10 text-[#089c41]" : "border-slate-200 bg-white text-slate-500 hover:border-[#35c03c]/40"
               }`}
             >
               {f.label}
@@ -230,7 +230,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
                       </TableCell>
                       <TableCell>
                         {c.verificationCode ? (
-                          <Badge variant="outline" className="rounded-full border-[#D9F2B4] bg-[#D9F2B4]/30 text-[11px] text-[#166534]">
+                        <Badge variant="outline" className="rounded-full border-[#b4f2c4] bg-[#b4f2c4]/30 text-[11px] text-[#27be1a]">
                             <IconQrcode className="mr-1 h-3 w-3" aria-hidden="true" />
                             QR actif
                           </Badge>
@@ -272,7 +272,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
                       </TableCell>
                       <TableCell>
                         {a.verificationCode ? (
-                          <Badge variant="outline" className="rounded-full border-[#D9F2B4] bg-[#D9F2B4]/30 text-[11px] text-[#166534]">
+                        <Badge variant="outline" className="rounded-full border-[#b4f2c4] bg-[#b4f2c4]/30 text-[11px] text-[#27be1a]">
                             <IconQrcode className="mr-1 h-3 w-3" aria-hidden="true" />
                             QR actif
                           </Badge>

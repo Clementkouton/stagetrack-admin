@@ -127,7 +127,7 @@ export default async function EntreprisesPage({ searchParams }: { searchParams: 
                         {company.isVerified ? (
                           <Badge className="badge-lime rounded-full">Certifiée</Badge>
                         ) : (
-                          <Badge variant="outline" className="rounded-full border-[#B8A02E]/50 text-[#8A7414]">
+                            <Badge variant="outline" className="rounded-full border-[#35c03c]/50 text-[#089c41]">
                             À vérifier
                           </Badge>
                         )}
@@ -163,15 +163,15 @@ export default async function EntreprisesPage({ searchParams }: { searchParams: 
                         {offer.isFlagged ? (
                           <Badge className="rounded-full bg-red-600 text-white">En quarantaine</Badge>
                         ) : detection.length > 0 ? (
-                          <Badge className="rounded-full bg-[#B8A02E] text-white">Suspicion auto-détectée</Badge>
+                            <Badge className="rounded-full bg-[#35c03c] text-white">Suspicion auto-détectée</Badge>
                         ) : (
-                          <Badge variant="outline" className="rounded-full border-[#D9F2B4] bg-[#D9F2B4]/40 text-[#166534]">Conforme</Badge>
+                              <Badge variant="outline" className="rounded-full border-[#b4f2c4] bg-[#b4f2c4]/40 text-[#27be1a]">Conforme</Badge>
                         )}
                         <span className="text-[11px] text-slate-400">{formatDate(offer.createdAt)}</span>
                       </div>
                       <p className="text-xs text-slate-600">
                         <span className="font-semibold">{offer.company.name}</span>
-                        {offer.company.isVerified ? <span className="ml-1.5 rounded bg-[#D9F2B4]/50 px-1.5 py-0.5 text-[10px] font-semibold text-[#166534]">Entreprise certifiée</span> : <span className="ml-1.5 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500">Non certifiée</span>}
+                        {offer.company.isVerified ? <span className="ml-1.5 rounded bg-[#b4f2c4]/50 px-1.5 py-0.5 text-[10px] font-semibold text-[#27be1a]">Entreprise certifiée</span> : <span className="ml-1.5 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500">Non certifiée</span>}
                         {" · "}{offer.sector} · {offer.city} · {offer.duration} · {offer.contractType === "PRE_EMBAUCHE" ? "Pré-embauche" : "Stage académique"} · {offer._count.candidatures} candidature(s)
                       </p>
                       {offer.flagReason ? (
@@ -180,7 +180,7 @@ export default async function EntreprisesPage({ searchParams }: { searchParams: 
                         </p>
                       ) : null}
                       {detection.length > 0 ? (
-                        <div className="rounded-lg border border-[#B8A02E]/40 bg-[#B8A02E]/10 p-2 text-[11px] text-[#8A7414]">
+                        <div className="rounded-lg border border-[#35c03c]/40 bg-[#35c03c]/10 p-2 text-[11px] text-[#089c41]">
                           <p className="flex items-center gap-1 font-semibold">
                             <IconAlertOctagon className="h-3.5 w-3.5" aria-hidden="true" /> Détection automatique
                           </p>

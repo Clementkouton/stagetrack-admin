@@ -14,7 +14,7 @@ type SearchParams = Promise<{ q?: string; role?: string; status?: string }>;
 
 const ROLE_LABELS: Record<string, { label: string; classes: string }> = {
   STUDENT: { label: "Étudiant", classes: "bg-[#0852dd]/10 text-[#0852dd]" },
-  COMPANY: { label: "Entreprise", classes: "bg-[#B8A02E]/15 text-[#8A7414]" },
+  COMPANY: { label: "Entreprise", classes: "bg-[#35c03c]/15 text-[#089c41]" },
   UNIVERSITY: { label: "Université", classes: "bg-purple-100 text-purple-700" },
   ADMIN: { label: "Admin", classes: "bg-slate-200 text-slate-700" },
 };
@@ -131,7 +131,7 @@ export default async function UtilisateursPage({ searchParams }: { searchParams:
                 key={s.key}
                 href={href}
                 className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
-                  active ? "border-[#B8A02E] bg-[#B8A02E]/15 text-[#8A7414]" : "border-slate-200 bg-white text-slate-600 hover:border-[#B8A02E]/50"
+                  active ? "border-[#35c03c] bg-[#35c03c]/15 text-[#089c41]" : "border-slate-200 bg-white text-slate-600 hover:border-[#35c03c]/50"
                 }`}
               >
                 {s.label}
@@ -189,7 +189,7 @@ export default async function UtilisateursPage({ searchParams }: { searchParams:
                             <span className="rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-700">Suspendu</span>
                           </span>
                         ) : (
-                          <span className="rounded-full bg-[#D9F2B4]/60 px-2 py-0.5 text-[11px] font-semibold text-[#166534]">Actif</span>
+                            <span className="rounded-full bg-[#b4f2c4]/60 px-2 py-0.5 text-[11px] font-semibold text-[#27be1a]">Actif</span>
                         )}
                       </TableCell>
                       <TableCell className="text-xs text-slate-500">{user.createdAt}</TableCell>

@@ -96,7 +96,7 @@ export function UserDetailSheet({ user }: { user: UserRow }) {
                   {user.isSuspended ? (
                     <span className="rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-700">Suspendu</span>
                   ) : (
-                    <span className="rounded-full bg-[#D9F2B4]/60 px-2 py-0.5 text-[11px] font-semibold text-[#166534]">Actif</span>
+                      <span className="rounded-full bg-[#b4f2c4]/60 px-2 py-0.5 text-[11px] font-semibold text-[#27be1a]">Actif</span>
                   )}
                 </dd>
               </div>
@@ -122,14 +122,14 @@ export function UserDetailSheet({ user }: { user: UserRow }) {
               </div>
 
               {user.isSuspended ? (
-                <div className="flex items-center justify-between gap-3 rounded-lg border border-[#D9F2B4] bg-[#D9F2B4]/25 p-3">
+                <div className="flex items-center justify-between gap-3 rounded-lg border border-[#b4f2c4] bg-[#b4f2c4]/25 p-3">
                   <div>
-                    <p className="text-xs font-semibold text-[#166534]">Réactiver ce compte</p>
-                    <p className="text-[11px] text-[#166534]/70">Restaure l&apos;accès au portail principal</p>
+                    <p className="text-xs font-semibold text-[#27be1a]">Réactiver ce compte</p>
+                    <p className="text-[11px] text-[#27be1a]/70">Restaure l&apos;accès au portail principal</p>
                   </div>
                   <Button
                     size="sm"
-                    className="gap-1.5 bg-[#166534] text-white hover:bg-[#14532d]"
+                    className="gap-1.5 bg-[#27be1a] text-white hover:bg-[#14532d]"
                     disabled={pending}
                     onClick={() => runAction(() => reactivateUserAction(user.id))}
                   >

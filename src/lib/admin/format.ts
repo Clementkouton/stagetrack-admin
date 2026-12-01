@@ -46,7 +46,7 @@ export function initials(name: string): string {
     .join("");
 }
 
-const AVATAR_PALETTE = ["#0852dd", "#1D5CA8", "#B8A02E", "#166534", "#475569", "#7C3AED", "#B45309"];
+const AVATAR_PALETTE = ["#0852dd", "#1D5CA8", "#35c03c", "#27be1a", "#475569", "#7C3AED", "#B45309"];
 
 export function avatarColor(seed: string): string {
   let hash = 0;

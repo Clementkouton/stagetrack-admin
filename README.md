@@ -5,7 +5,7 @@ Connectée à la **même base PostgreSQL / Neon** que StageTrack, elle assure la
 la gouvernance des contenus, la traçabilité complète et la maintenance globale de l'écosystème.
 
 > Palette institutionnelle **Bleu Marine `#0852dd`** inspirée de rapports.insti.edu.bj,
-> accents **Vert Sauge `#D9F2B4`** (texte `#166534`) et **Or Académique `#B8A02E`**,
+> accents **Vert Sauge `#b4f2c4`** (texte `#27be1a`) et **Or Académique `#35c03c`**,
 > arrière-plan **Gris clair `#F8FAFC`**, cartes blanches `rounded-xl` bordées `slate-200/80`.
 
 ## Stack technique

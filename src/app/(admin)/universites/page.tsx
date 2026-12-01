@@ -64,7 +64,7 @@ export default async function UniversitesPage() {
             <CardHeader className="pb-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0852dd] text-sm font-bold text-[#D9F2B4]" aria-hidden="true">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0852dd] text-sm font-bold text-[#b4f2c4]" aria-hidden="true">
                     {uni.acronym.slice(0, 5)}
                   </span>
                   <div>
@@ -77,7 +77,7 @@ export default async function UniversitesPage() {
                 {uni.isVerified ? (
                   <Badge className="badge-lime shrink-0 rounded-full">Validé</Badge>
                 ) : (
-                  <Badge variant="outline" className="shrink-0 rounded-full border-[#B8A02E]/50 text-[#8A7414]">
+                    <Badge variant="outline" className="shrink-0 rounded-full border-[#35c03c]/50 text-[#089c41]">
                     En attente
                   </Badge>
                 )}

@@ -29,10 +29,10 @@ export default async function MaintenancePage() {
       />
 
       {!isSuperAdmin ? (
-        <Card className="rounded-xl border-[#B8A02E]/40 bg-[#B8A02E]/10 p-8 text-center shadow-sm">
-          <IconSettings className="mx-auto mb-2 h-8 w-8 text-[#8A7414]" aria-hidden="true" />
-          <p className="text-sm font-semibold text-[#8A7414]">Accès restreint au Super-Admin</p>
-          <p className="mt-1 text-xs text-[#8A7414]/80">
+        <Card className="rounded-xl border-[#35c03c]/40 bg-[#35c03c]/10 p-8 text-center shadow-sm">
+          <IconSettings className="mx-auto mb-2 h-8 w-8 text-[#089c41]" aria-hidden="true" />
+          <p className="text-sm font-semibold text-[#089c41]">Accès restreint au Super-Admin</p>
+          <p className="mt-1 text-xs text-[#089c41]/80">
             Votre rôle ({session.role}) autorise la consultation mais pas la modification de la configuration globale.
           </p>
         </Card>

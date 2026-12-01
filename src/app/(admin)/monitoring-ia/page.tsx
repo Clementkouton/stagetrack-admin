@@ -87,7 +87,7 @@ export default async function MonitoringIaPage() {
         description={`Pilotage de la consommation Groq (${totalCalls} requêtes analysées · ~${totalTokens.toLocaleString("fr-FR")} tokens estimés) et rapports statistiques d'insertion au niveau national.`}
         actions={
           <>
-            <Badge variant="outline" className={`rounded-full ${aiEnabled ? "badge-lime border-[#D9F2B4]" : "border-red-200 bg-red-50 text-red-700"}`}>
+            <Badge variant="outline" className={`rounded-full ${aiEnabled ? "badge-lime border-[#b4f2c4]" : "border-red-200 bg-red-50 text-red-700"}`}>
               {aiEnabled ? "IA Groq activée" : "IA Groq désactivée"}
             </Badge>
             <a
@@ -98,7 +98,7 @@ export default async function MonitoringIaPage() {
             </a>
             <a
               href="/api/admin/export/bilan"
-              className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#B8A02E]/50 bg-[#B8A02E]/10 px-3 text-sm font-medium text-[#8A7414] transition hover:bg-[#B8A02E]/20"
+              className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#35c03c]/50 bg-[#35c03c]/10 px-3 text-sm font-medium text-[#089c41] transition hover:bg-[#35c03c]/20"
             >
               <IconTrendingUp className="h-4 w-4" aria-hidden="true" /> Bilan institutionnel
             </a>
@@ -186,7 +186,7 @@ export default async function MonitoringIaPage() {
                     <TableCell className="text-xs font-semibold text-slate-700">
                       <span className="mr-1.5 text-slate-400">{index + 1}.</span>
                       {company.name}
-                      {company.isVerified ? <span className="ml-1.5 rounded bg-[#D9F2B4]/50 px-1 text-[9px] font-semibold text-[#166534]">CERT.</span> : null}
+                      {company.isVerified ? <span className="ml-1.5 rounded bg-[#b4f2c4]/50 px-1 text-[9px] font-semibold text-[#27be1a]">CERT.</span> : null}
                     </TableCell>
                     <TableCell className="text-xs text-slate-500">{company.sector}</TableCell>
                     <TableCell className="text-center text-xs">{company._count.offers}</TableCell>
@@ -224,7 +224,7 @@ export default async function MonitoringIaPage() {
                     <TableCell className="text-center text-xs">{uni.total}</TableCell>
                     <TableCell className="text-center text-xs">{uni.termines}</TableCell>
                     <TableCell className="text-center">
-                      <span className="rounded-full bg-[#D9F2B4]/50 px-2 py-0.5 text-[11px] font-bold text-[#166534]">{rate(uni.recrutes, uni.termines)}</span>
+                      <span className="rounded-full bg-[#b4f2c4]/50 px-2 py-0.5 text-[11px] font-bold text-[#27be1a]">{rate(uni.recrutes, uni.termines)}</span>
                     </TableCell>
                   </TableRow>
                 ))}

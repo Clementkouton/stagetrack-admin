@@ -80,7 +80,7 @@ export function AnomalyQuickActions({ kind, targetId, repairable, disabled }: { 
         Relance Gmail
       </Button>
       {repairable ? (
-        <Button size="sm" variant="outline" className="gap-1.5 border-[#166534]/50 text-[#166534] hover:bg-[#D9F2B4]/40" disabled={pending || disabled} onClick={() => run(() => repairConventionCodeAction(targetId))} title="Réparation automatique : régénérer le code QR">
+        <Button size="sm" variant="outline" className="gap-1.5 border-[#27be1a]/50 text-[#27be1a] hover:bg-[#b4f2c4]/40" disabled={pending || disabled} onClick={() => run(() => repairConventionCodeAction(targetId))} title="Réparation automatique : régénérer le code QR">
           <WrenchIcon className="h-3.5 w-3.5" aria-hidden="true" /> Réparer
         </Button>
       ) : null}

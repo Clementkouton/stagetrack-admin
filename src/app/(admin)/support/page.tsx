@@ -16,8 +16,8 @@ type SearchParams = Promise<{ status?: string; category?: string }>;
 
 const STATUS_CLASSES: Record<string, string> = {
   OPEN: "bg-red-100 text-red-700",
-  IN_PROGRESS: "bg-[#B8A02E]/15 text-[#8A7414]",
-  RESOLVED: "bg-[#D9F2B4]/60 text-[#166534]",
+  IN_PROGRESS: "bg-[#35c03c]/15 text-[#089c41]",
+  RESOLVED: "bg-[#b4f2c4]/60 text-[#27be1a]",
 };
 
 export default async function SupportPage({ searchParams }: { searchParams: SearchParams }) {
@@ -100,7 +100,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Sear
               key={c.key}
               href={href}
               className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
-                active ? "border-[#B8A02E] bg-[#B8A02E]/15 text-[#8A7414]" : "border-slate-200 bg-white text-slate-600 hover:border-[#B8A02E]/50"
+                active ? "border-[#35c03c] bg-[#35c03c]/15 text-[#089c41]" : "border-slate-200 bg-white text-slate-600 hover:border-[#35c03c]/50"
               }`}
             >
               {c.label}

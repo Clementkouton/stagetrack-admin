@@ -36,7 +36,7 @@ export function CompanyActions({ companyId, companyName, isVerified, disabled }:
         size="sm"
         variant="outline"
         disabled={pending || disabled}
-        className={`gap-1.5 ${isVerified ? "border-slate-300 text-slate-600" : "border-[#166534]/50 text-[#166534] hover:bg-[#D9F2B4]/40"}`}
+        className={`gap-1.5 ${isVerified ? "border-slate-300 text-slate-600" : "border-[#27be1a]/50 text-[#27be1a] hover:bg-[#b4f2c4]/40"}`}
         onClick={() => run(() => setCompanyVerificationAction(companyId, !isVerified))}
         title={isVerified ? "Retirer la certification" : "Certifier l'entreprise"}
       >
@@ -95,25 +95,25 @@ export function OfferActions({ offerId, isFlagged, role }: { offerId: string; is
   return (
     <div className="flex flex-wrap items-center justify-end gap-1.5">
       {isFlagged ? (
-        <Button size="sm" variant="outline" className="gap-1.5 border-[#166534]/50 text-[#166534] hover:bg-[#D9F2B4]/40" disabled={pending} onClick={() => run(() => setOfferFlagAction(offerId, false, ""))}>
+        <Button size="sm" variant="outline" className="gap-1.5 border-[#27be1a]/50 text-[#27be1a] hover:bg-[#b4f2c4]/40" disabled={pending} onClick={() => run(() => setOfferFlagAction(offerId, false, ""))}>
           <UndoIcon className="h-3.5 w-3.5" aria-hidden="true" /> Réhabiliter
         </Button>
       ) : (
         <>
-          <Button size="sm" variant="outline" className="gap-1.5 border-[#B8A02E]/50 text-[#8A7414] hover:bg-[#B8A02E]/10" disabled={pending} onClick={() => setFlagOpen(true)}>
+            <Button size="sm" variant="outline" className="gap-1.5 border-[#35c03c]/50 text-[#089c41] hover:bg-[#35c03c]/10" disabled={pending} onClick={() => setFlagOpen(true)}>
             <FlagIcon className="h-3.5 w-3.5" aria-hidden="true" /> Quarantaine
           </Button>
           <Dialog open={flagOpen} onOpenChange={setFlagOpen}>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle className="text-[#8A7414]">Mettre cette offre en quarantaine</DialogTitle>
+                  <DialogTitle className="text-[#089c41]">Mettre cette offre en quarantaine</DialogTitle>
                 <DialogDescription>L&apos;offre sera immédiatement retirée du portail étudiants. Motif enregistré dans le journal d&apos;audit.</DialogDescription>
               </DialogHeader>
               <div className="space-y-3">
                 <Textarea rows={2} value={motif} onChange={(event) => setMotif(event.target.value)} placeholder="Ex : arnaque au recrutement — liens bit.ly et demande de frais d'inscription." />
                 <div className="flex justify-end gap-2">
                   <Button variant="outline" onClick={() => setFlagOpen(false)}>Annuler</Button>
-                  <Button className="bg-[#B8A02E] text-white hover:bg-[#8A7414]" disabled={pending} onClick={() => run(() => setOfferFlagAction(offerId, true, motif))}>
+                    <Button className="bg-[#35c03c] text-white hover:bg-[#089c41]" disabled={pending} onClick={() => run(() => setOfferFlagAction(offerId, true, motif))}>
                     Confirmer la quarantaine
                   </Button>
                 </div>

@@ -177,8 +177,8 @@ export default async function LogsPage({ searchParams }: { searchParams: SearchP
                 href={href}
                 className={`${TAB_STYLES} ${
                   active
-                    ? "border-[#B8A02E] bg-[#B8A02E]/15 text-[#8A7414]"
-                    : "border-slate-200 bg-white text-slate-600 hover:border-[#B8A02E]/50"
+                  ? "border-[#35c03c] bg-[#35c03c]/15 text-[#089c41]"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-[#35c03c]/50"
                 }`}
               >
                 {p.label}

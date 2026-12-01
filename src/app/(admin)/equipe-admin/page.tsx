@@ -12,8 +12,8 @@ import { ADMIN_ROLE_LABELS, ADMIN_ROLE_DESCRIPTIONS } from "@/lib/admin/constant
 export const dynamic = "force-dynamic";
 
 const ROLE_BADGE_CLASSES: Record<string, string> = {
-  SUPER_ADMIN: "bg-[#B8A02E]/15 text-[#8A7414]",
-  MODERATOR: "bg-[#D9F2B4]/50 text-[#166534]",
+  SUPER_ADMIN: "bg-[#35c03c]/15 text-[#089c41]",
+  MODERATOR: "bg-[#b4f2c4]/50 text-[#27be1a]",
   AUDITOR: "bg-slate-100 text-slate-600",
 };
 
@@ -52,7 +52,7 @@ export default async function EquipeAdminPage() {
                     <p className="text-sm font-bold text-slate-800">{admin.fullName}</p>
                     <Badge className={`rounded-full text-[10px] ${ROLE_BADGE_CLASSES[admin.role]}`}>{ADMIN_ROLE_LABELS[admin.role]}</Badge>
                     {admin.isActive ? (
-                      <span className="rounded-full bg-[#D9F2B4]/60 px-2 py-0.5 text-[10px] font-semibold text-[#166534]">Actif</span>
+                      <span className="rounded-full bg-[#b4f2c4]/60 px-2 py-0.5 text-[10px] font-semibold text-[#27be1a]">Actif</span>
                     ) : (
                       <span className="rounded-full bg-red-100 px-2 py-0.5 text-[10px] font-semibold text-red-700">Désactivé</span>
                     )}

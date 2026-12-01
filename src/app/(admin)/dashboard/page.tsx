@@ -28,8 +28,8 @@ import { LOG_CATEGORY_LABELS } from "@/lib/admin/constants";
 export const dynamic = "force-dynamic";
 
 const HEALTH_LABELS: Record<HealthStatus, { label: string; classes: string; dot: string }> = {
-  OPERATIONAL: { label: "Opérationnel", classes: "border-[#D9F2B4] bg-[#D9F2B4]/30 text-[#166534]", dot: "bg-[#166534]" },
-  DEGRADED: { label: "Dégradé", classes: "border-[#B8A02E]/50 bg-[#B8A02E]/10 text-[#8A7414]", dot: "bg-[#B8A02E]" },
+  OPERATIONAL: { label: "Opérationnel", classes: "border-[#b4f2c4] bg-[#b4f2c4]/30 text-[#27be1a]", dot: "bg-[#27be1a]" },
+  DEGRADED: { label: "Dégradé", classes: "border-[#35c03c]/50 bg-[#35c03c]/10 text-[#089c41]", dot: "bg-[#35c03c]" },
   DOWN: { label: "Hors service", classes: "border-red-200 bg-red-50 text-red-700", dot: "bg-red-600" },
   NOT_CONFIGURED: { label: "Non configuré", classes: "border-slate-200 bg-slate-50 text-slate-500", dot: "bg-slate-400" },
   MAINTENANCE: { label: "Maintenance", classes: "border-red-200 bg-red-50 text-red-700", dot: "bg-red-500" },
@@ -48,7 +48,7 @@ function HealthPill({ status, extra }: { status: HealthStatus; extra?: string })
 
 const CATEGORY_BADGE_CLASSES: Record<string, string> = {
   STUDENT: "bg-[#0852dd]/10 text-[#0852dd]",
-  COMPANY_ADMIN: "bg-[#B8A02E]/15 text-[#8A7414]",
+  COMPANY_ADMIN: "bg-[#35c03c]/15 text-[#089c41]",
   TUTOR: "bg-emerald-100 text-emerald-700",
   UNIVERSITY_ADMIN: "bg-purple-100 text-purple-700",
   HEAD_OF_DEPT: "bg-sky-100 text-sky-700",
@@ -119,7 +119,7 @@ export default async function DashboardPage() {
         title="Vue d'ensemble"
         description={`${greeting} — santé technique de la plateforme nationale de stages et indicateurs clés de gouvernance.`}
         actions={
-          <Badge variant="outline" className="badge-gold border-[#B8A02E]/50">
+          <Badge variant="outline" className="badge-gold border-[#35c03c]/50">
             Connecté à la base StageTrack (PostgreSQL / Neon)
           </Badge>
         }

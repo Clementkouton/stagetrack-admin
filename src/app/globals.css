@@ -3,14 +3,14 @@
 @import "shadcn/tailwind.css";
 @custom-variant dark (&:is(.dark *));
 @theme {
-    /* Palette unifiée StageTrack (#0852dd) & Accent Vert (#3abd41 / #d9f2b4) */
+    /* Palette unifiée StageTrack (#0852dd) & Accent Vert (#35c03c / #b4f2c4) */
     --color-brand: #0852dd;
     --color-brand-dark: #0852dd;
     --color-brand-50: #eff6ff;
     --color-brand-100: #dbeafe;
-    --color-sage: #d9f2b4;
-    --color-sage-dark: #166534;
-    --color-gold: #3abd41;
+    --color-sage: #b4f2c4;
+    --color-sage-dark: #27be1a;
+    --color-gold: #35c03c;
     --color-gold-dark: #22c55e;
     --color-gold-50: #f0fdf4;
     --color-gold-100: #dcfce7;
@@ -63,7 +63,7 @@
 }
 
 :root {
-    /* Palette Bleu Royal (#0852dd) & Vert Sauge (#d9f2b4) */
+    /* Palette Bleu Royal (#0852dd) & Vert Sauge (#b4f2c4) */
     --background: #f8fafc;
     --foreground: #0f172a;
     --card: #ffffff;
@@ -72,8 +72,8 @@
     --popover-foreground: #073ec0;
     --primary: #0852dd;
     --primary-foreground: #ffffff;
-    --secondary: #d9f2b4;
-    --secondary-foreground: #166534;
+    --secondary: #c7e797;
+    --secondary-foreground: #089c41;
     --muted: #f1f5f9;
     --muted-foreground: #64748b;
     --accent: #eff6ff;
@@ -83,23 +83,23 @@
     --input: #cbd5e1;
     --ring: #0852dd;
     --chart-1: #0852dd;
-    --chart-2: #166534;
+    --chart-2: #27be1a;
     --chart-3: #2bca46;
     --chart-4: #2563eb;
     --chart-5: #0891b2;
     --radius: 0.625rem;
     --sidebar: #0852dd;
     --sidebar-foreground: #ffffff;
-    --sidebar-primary: #d9f2b4;
+    --sidebar-primary: #b4f2c4;
     --sidebar-primary-foreground: #0852dd;
     --sidebar-accent: #0852dd;
     --sidebar-accent-foreground: #ffffff;
     --sidebar-border: rgba(255, 255, 255, 0.14);
-    --sidebar-ring: #d9f2b4;
+    --sidebar-ring: #b4f2c4;
     /* Variables complémentaires StageTrack Control */
-    --lime-soft: #d9f2b4;
-    --lime-text: #166534;
-    --gold-academic: #3abd41;
+    --lime-soft: #b4f2c4;
+    --lime-text: #03c94f;
+    --gold-academic: #010201;
     --navy-hover: #0852dd;
 }
 
@@ -124,17 +124,17 @@
     --ring: #3b82f6;
     --chart-1: #3b82f6;
     --chart-2: #22c55e;
-    --chart-3: #3abd41;
+    --chart-3: #35c03c;
     --chart-4: #60a5fa;
     --chart-5: #38bdf8;
     --sidebar: #0852dd;
     --sidebar-foreground: #ffffff;
-    --sidebar-primary: #d9f2b4;
+    --sidebar-primary: #b4f2c4;
     --sidebar-primary-foreground: #0852dd;
     --sidebar-accent: #0852dd;
     --sidebar-accent-foreground: #ffffff;
     --sidebar-border: rgba(255, 255, 255, 0.12);
-    --sidebar-ring: #d9f2b4;
+    --sidebar-ring: #b4f2c4;
 }
 
 @layer base {
@@ -159,8 +159,8 @@
 }
 
 .badge-lime {
-    background-color: #d9f2b4;
-    color: #166534;
+    background-color: #b4f2c4;
+    color: #04bd4b #27be1a;
     font-weight: 600;
 }
 

@@ -90,8 +90,8 @@ const NAV_GROUPS: NavGroup[] = [
 ];
 
 const ROLE_BADGE_CLASSES: Record<AdminRole, string> = {
-  SUPER_ADMIN: "bg-[#B8A02E]/25 text-[#F3D66A] border border-[#B8A02E]/50",
-  MODERATOR: "bg-[#D9F2B4]/20 text-[#D9F2B4] border border-[#D9F2B4]/40",
+  SUPER_ADMIN: "bg-[#35c03c]/25 text-[#F3D66A] border border-[#35c03c]/50",
+  MODERATOR: "bg-[#b4f2c4]/20 text-[#b4f2c4] border border-[#b4f2c4]/40",
   AUDITOR: "bg-white/10 text-[#B9CCE4] border border-white/20",
 };
 
@@ -153,7 +153,7 @@ export function AdminShell({ adminName, adminEmail, adminRole, maintenanceActive
                           render={<Link href={item.href} />}
                           isActive={active}
                           tooltip={item.label}
-                          className={`data-[active=true]:bg-[#11457F] data-[active=true]:text-white data-[active=true]:border-l-2 data-[active=true]:border-[#B8A02E] data-[active=true]:rounded-l-none hover:bg-[#11457F]/70 hover:text-white text-[#DCE8F7]`}
+                          className={`data-[active=true]:bg-[#11457F] data-[active=true]:text-white data-[active=true]:border-l-2 data-[active=true]:border-[#35c03c] data-[active=true]:rounded-l-none hover:bg-[#11457F]/70 hover:text-white text-[#DCE8F7]`}
                         >
                           <item.icon className="h-[18px] w-[18px]" aria-hidden="true" />
                           <span className="text-[13px]">{item.label}</span>
@@ -169,7 +169,7 @@ export function AdminShell({ adminName, adminEmail, adminRole, maintenanceActive
 
         <SidebarFooter className="border-t border-white/10 bg-[#0852dd]">
           <div className="flex items-center gap-2 px-3 py-3 group-data-[collapsible=icon]:hidden">
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#11457F] text-xs font-bold text-[#D9F2B4]">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#11457F] text-xs font-bold text-[#b4f2c4]">
               {adminName
                 .split(" ")
                 .slice(0, 2)
@@ -206,8 +206,8 @@ export function AdminShell({ adminName, adminEmail, adminRole, maintenanceActive
                 Maintenance active
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#D9F2B4] bg-[#D9F2B4]/40 px-2.5 py-1 text-[11px] font-semibold text-[#166534]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#166534]" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#b4f2c4] bg-[#b4f2c4]/40 px-2.5 py-1 text-[11px] font-semibold text-[#27be1a]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#27be1a]" aria-hidden="true" />
                 Production normale
               </span>
             )}

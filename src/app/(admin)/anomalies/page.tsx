@@ -70,18 +70,18 @@ export default async function AnomaliesPage({ searchParams }: { searchParams: Se
       {tab === "incidents" ? (
         <div className="space-y-3">
           {incidents.map((incident) => (
-            <Card key={incident.id} className={`rounded-xl border bg-white shadow-sm ${incident.resolved ? "border-slate-200/80" : "border-[#B8A02E]/50"}`}>
+            <Card key={incident.id} className={`rounded-xl border bg-white shadow-sm ${incident.resolved ? "border-slate-200/80" : "border-[#35c03c]/50"}`}>
               <CardContent className="p-4">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                   <div className="min-w-0 flex-1 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Badge className={incident.severity === "HIGH" ? "rounded-full bg-red-600 text-white" : "rounded-full bg-[#B8A02E] text-white"}>
+                      <Badge className={incident.severity === "HIGH" ? "rounded-full bg-red-600 text-white" : "rounded-full bg-[#35c03c] text-white"}>
                         {incident.severity === "HIGH" ? "Gravité haute" : "Gravité moyenne"}
                       </Badge>
                       {incident.resolved ? (
                         <Badge className="badge-lime rounded-full">Traité</Badge>
                       ) : (
-                        <Badge variant="outline" className="rounded-full border-[#B8A02E]/60 text-[#8A7414]">En attente d&apos;arbitrage</Badge>
+                          <Badge variant="outline" className="rounded-full border-[#35c03c]/60 text-[#089c41]">En attente d&apos;arbitrage</Badge>
                       )}
                       <span className="text-[11px] text-slate-400">Signalé le {formatDateTime(incident.createdAt)}</span>
                     </div>
@@ -95,7 +95,7 @@ export default async function AnomaliesPage({ searchParams }: { searchParams: Se
                     </p>
                     <p className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs leading-relaxed text-slate-700">{incident.description}</p>
                     {incident.universityResolution ? (
-                      <p className="rounded-lg border border-[#D9F2B4] bg-[#D9F2B4]/30 p-2.5 text-xs leading-relaxed text-[#166534]">
+                      <p className="rounded-lg border border-[#b4f2c4] bg-[#b4f2c4]/30 p-2.5 text-xs leading-relaxed text-[#27be1a]">
                         <span className="font-semibold">Décision d&apos;arbitrage :</span> {incident.universityResolution}
                       </p>
                     ) : null}
