@@ -11,13 +11,14 @@ import { formatDateTime, initials, avatarColor } from "@/lib/admin/format";
 import { TICKET_STATUS_LABELS, TICKET_CATEGORY_LABELS, TICKET_PROFILE_LABELS } from "@/lib/admin/constants";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 type SearchParams = Promise<{ status?: string; category?: string }>;
 
 const STATUS_CLASSES: Record<string, string> = {
   OPEN: "bg-red-100 text-red-700",
-  IN_PROGRESS: "bg-[#35c03c]/15 text-[#089c41]",
-  RESOLVED: "bg-[#b4f2c4]/60 text-[#27be1a]",
+  IN_PROGRESS: "bg-[#3abd41]/15 text-[#166534]",
+  RESOLVED: "bg-[#d9f2b4]/60 text-[#3abd41]",
 };
 
 export default async function SupportPage({ searchParams }: { searchParams: SearchParams }) {
@@ -28,6 +29,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Sear
 
   const tickets = await db.supportTicket.findMany({
     where: {
+      deletedAt: null, // masquer les tickets mis à la corbeille
       ...(status !== "ALL" ? { status } : {}),
       ...(category !== "ALL" ? { category } : {}),
     },
@@ -35,7 +37,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Sear
     take: 50,
   });
 
-  const counts = await db.supportTicket.groupBy({ by: ["status"], _count: { _all: true } });
+  const counts = await db.supportTicket.groupBy({ by: ["status"], where: { deletedAt: null }, _count: { _all: true } });
   const countByStatus = new Map(counts.map((c) => [c.status, c._count._all]));
   const openCount = countByStatus.get("OPEN") ?? 0;
   const inProgressCount = countByStatus.get("IN_PROGRESS") ?? 0;
@@ -100,7 +102,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Sear
               key={c.key}
               href={href}
               className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
-                active ? "border-[#35c03c] bg-[#35c03c]/15 text-[#089c41]" : "border-slate-200 bg-white text-slate-600 hover:border-[#35c03c]/50"
+                active ? "border-[#3abd41] bg-[#3abd41]/15 text-[#166534]" : "border-slate-200 bg-white text-slate-600 hover:border-[#3abd41]/50"
               }`}
             >
               {c.label}

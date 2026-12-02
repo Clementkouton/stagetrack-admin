@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireModerationRights } from "@/lib/admin/guard";
 import { logAdminAudit } from "@/lib/admin/audit";
@@ -44,6 +45,7 @@ export async function replyTicketAction(ticketId: string, reply: string, markRes
     `Réponse envoyée à ${ticket.senderEmail}. ${result.simulated ? "(e-mail simulé — SMTP non configuré)" : result.sent ? "(e-mail envoyé via Gmail)" : `(échec SMTP : ${result.error ?? "inconnu"})`} Statut : ${markResolved ? "Résolu" : "En traitement"}.`,
   );
 
+  revalidatePath("/", "layout");
   return {
     success: true,
     message: result.simulated
@@ -62,5 +64,6 @@ export async function setTicketStatusAction(ticketId: string, status: "OPEN" | "
 
   await db.supportTicket.update({ where: { id: ticketId }, data: { status } });
   await logAdminAudit(admin, "TICKET_STATUS_CHANGED", `Ticket « ${ticket.subject} »`, `Statut changé : ${TICKET_STATUS_LABELS[ticket.status] ?? ticket.status} → ${TICKET_STATUS_LABELS[status]}.`);
+  revalidatePath("/", "layout");
   return { success: true, message: `Ticket marqué « ${TICKET_STATUS_LABELS[status]} ».` };
 }

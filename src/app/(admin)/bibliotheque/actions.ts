@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireModerationRights } from "@/lib/admin/guard";
 import { logAdminAudit } from "@/lib/admin/audit";
@@ -20,6 +21,7 @@ export async function toggleLibraryPublishAction(internId: string, published: bo
       ? "Mémoire soutenu publié dans la bibliothèque numérique nationale."
       : "Mémoire masqué de l'archive publique sur décision de la supervision.",
   );
+  revalidatePath("/", "layout");
   return {
     success: true,
     message: published ? "Le mémoire est publié dans l'archive publique." : "Le mémoire est masqué de l'archive publique.",

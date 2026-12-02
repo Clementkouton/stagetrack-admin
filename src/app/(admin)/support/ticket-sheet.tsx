@@ -29,8 +29,8 @@ export type TicketRow = {
 
 const STATUS_CLASSES: Record<string, string> = {
   OPEN: "bg-red-100 text-red-700",
-  IN_PROGRESS: "bg-[#35c03c]/15 text-[#089c41]",
-  RESOLVED: "bg-[#b4f2c4]/60 text-[#27be1a]",
+  IN_PROGRESS: "bg-[#3abd41]/15 text-[#166534]",
+  RESOLVED: "bg-[#d9f2b4]/60 text-[#3abd41]",
 };
 
 export function TicketReplySheet({ ticket, disabled }: { ticket: TicketRow; disabled: boolean }) {
@@ -99,9 +99,9 @@ export function TicketReplySheet({ ticket, disabled }: { ticket: TicketRow; disa
           </div>
 
           {ticket.adminReply ? (
-            <div className="rounded-xl border border-[#b4f2c4] bg-[#b4f2c4]/25 p-4">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#27be1a]">Réponse envoyée ({ticket.repliedAt})</p>
-              <p className="whitespace-pre-wrap text-xs leading-relaxed text-[#27be1a]">{ticket.adminReply}</p>
+            <div className="rounded-xl border border-[#d9f2b4] bg-[#d9f2b4]/25 p-4">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[#3abd41]">Réponse envoyée ({ticket.repliedAt})</p>
+              <p className="whitespace-pre-wrap text-xs leading-relaxed text-[#3abd41]">{ticket.adminReply}</p>
             </div>
           ) : null}
 
@@ -135,7 +135,7 @@ export function TicketReplySheet({ ticket, disabled }: { ticket: TicketRow; disa
                 </Button>
               ) : null}
               {ticket.status !== "RESOLVED" ? (
-                <Button size="sm" variant="outline" className="gap-1.5 border-[#27be1a]/50 text-[#27be1a]" disabled={pending} onClick={() => changeStatus("RESOLVED")}>
+                <Button size="sm" variant="outline" className="gap-1.5 border-[#3abd41]/50 text-[#3abd41]" disabled={pending} onClick={() => changeStatus("RESOLVED")}>
                   <CheckCircle2Icon className="h-3.5 w-3.5" aria-hidden="true" /> Résolu sans réponse écrite
                 </Button>
               ) : null}

@@ -6,15 +6,17 @@ import { LibraryPublishToggle } from "./publish-toggle";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin/guard";
 import { formatDate } from "@/lib/admin/format";
+import { EntityLogo } from "@/components/admin/media-avatar";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 type SearchParams = Promise<{ q?: string; level?: string; uni?: string; filiere?: string; annee?: string }>;
 
 const MENTION_STYLES: Record<string, string> = {
-  "Très Bien": "bg-[#b4f2c4]/60 text-[#27be1a] border border-[#b4f2c4]",
+  "Très Bien": "bg-[#d9f2b4]/60 text-[#3abd41] border border-[#d9f2b4]",
   Bien: "bg-[#0852dd]/10 text-[#0852dd] border border-[#0852dd]/30",
-  "Assez Bien": "bg-[#35c03c]/15 text-[#089c41] border border-[#35c03c]/40",
+  "Assez Bien": "bg-[#3abd41]/15 text-[#166534] border border-[#3abd41]/40",
   Passable: "bg-slate-100 text-slate-600 border border-slate-200",
 };
 
@@ -28,6 +30,7 @@ export default async function BibliothequePage({ searchParams }: { searchParams:
   const annee = params.annee ?? "TOUS";
 
   const where = {
+    deletedAt: null, // masquer les stages mis à la corbeille
     defenseStatus: "DEFENDED" as const,
     ...(q
       ? {
@@ -51,24 +54,24 @@ export default async function BibliothequePage({ searchParams }: { searchParams:
       orderBy: [{ finalDefenseGrade: "desc" }],
       take: 60,
       include: {
-        company: { select: { name: true, city: true } },
+        company: { select: { name: true, city: true, logoUrl: true } },
         universityRef: { select: { acronym: true, name: true } },
         department: { select: { code: true, name: true } },
         student: { select: { level: true, specialty: true } },
         thesisSupervisor: { include: { user: { select: { fullName: true } } } },
       },
     }),
-    db.universityProfile.findMany({ select: { id: true, acronym: true }, orderBy: { acronym: "asc" } }),
+    db.universityProfile.findMany({ where: { deletedAt: null }, select: { id: true, acronym: true }, orderBy: { acronym: "asc" } }),
     db.department.findMany({ select: { id: true, code: true, universityId: true }, orderBy: { code: "asc" } }),
-    db.intern.findMany({ where: { defenseStatus: "DEFENDED" }, select: { academicYear: true }, distinct: ["academicYear"] }),
-    db.intern.count({ where: { isConfidentialThesis: true, defenseStatus: "DEFENDED" } }),
+    db.intern.findMany({ where: { deletedAt: null, defenseStatus: "DEFENDED" }, select: { academicYear: true }, distinct: ["academicYear"] }),
+    db.intern.count({ where: { deletedAt: null, isConfidentialThesis: true, defenseStatus: "DEFENDED" } }),
   ]);
 
   // Comptages de pilules (Licence / Master) sur l'ensemble de l'archive
   const [licenceTotal, masterTotal, allTotal] = await Promise.all([
-    db.intern.count({ where: { defenseStatus: "DEFENDED", isConfidentialThesis: false, student: { level: { contains: "Licence" } } } }),
-    db.intern.count({ where: { defenseStatus: "DEFENDED", isConfidentialThesis: false, student: { level: { contains: "Master" } } } }),
-    db.intern.count({ where: { defenseStatus: "DEFENDED", isConfidentialThesis: false } }),
+    db.intern.count({ where: { deletedAt: null, defenseStatus: "DEFENDED", isConfidentialThesis: false, student: { level: { contains: "Licence" } } } }),
+    db.intern.count({ where: { deletedAt: null, defenseStatus: "DEFENDED", isConfidentialThesis: false, student: { level: { contains: "Master" } } } }),
+    db.intern.count({ where: { deletedAt: null, defenseStatus: "DEFENDED", isConfidentialThesis: false } }),
   ]);
 
   const visibleInterns = interns.filter((i) => !i.isConfidentialThesis);
@@ -161,7 +164,7 @@ export default async function BibliothequePage({ searchParams }: { searchParams:
                     {studentLevel}
                   </Badge>
                   {intern.department ? (
-                    <Badge variant="outline" className="rounded-full border-[#35c03c]/50 text-[10px] font-semibold text-[#089c41]">
+                    <Badge variant="outline" className="rounded-full border-[#3abd41]/50 text-[10px] font-semibold text-[#166534]">
                       {intern.department.code}
                     </Badge>
                   ) : null}
@@ -186,12 +189,9 @@ export default async function BibliothequePage({ searchParams }: { searchParams:
                     Encadreur : <span className="font-medium">{intern.thesisSupervisor?.user.fullName ?? "Non renseigné"}</span>
                   </p>
                   <p className="flex items-center gap-1.5">
+                    <EntityLogo src={intern.company.logoUrl} label={intern.company.name} size={18} />
                     <IconBuilding className="h-3.5 w-3.5 text-[#0852dd]/70" aria-hidden="true" />
                     Entreprise d&apos;accueil : <span className="font-medium">{intern.company.name}</span>
-                  </p>
-                  <p className="flex items-center gap-1.5">
-                    <IconTrophy className="h-3.5 w-3.5 text-[#0852dd]/70" aria-hidden="true" />
-                    Soutenu le {formatDate(intern.defenseDate)} {intern.finalDefenseGrade !== null ? `· Note ${intern.finalDefenseGrade.toFixed(1)}/20` : ""}
                   </p>
                 </div>
                 <div className="flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
