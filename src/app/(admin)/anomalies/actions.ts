@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { randomUUID } from "node:crypto";
 import { db } from "@/lib/db";
 import { requireModerationRights } from "@/lib/admin/guard";
@@ -58,6 +59,7 @@ export async function resolveIncidentAction(incidentId: string, decision: string
   }
 
   await logAdminAudit(admin, "INCIDENT_RESOLVED", `Incident #${incident.id} — ${incident.internship.name} (${incident.internship.company.name})`, `Décision : ${cleanDecision} ${mailStatus}`);
+  revalidatePath("/", "layout");
   return { success: true, message: `Incident traité. ${mailStatus}` };
 }
 
@@ -76,7 +78,8 @@ export async function sendAnomalyReminderAction(kind: "CONVENTION_PENDING" | "PR
       html: `<p>Bonjour,</p><p>La convention <strong>${convention.reference}</strong> (${convention.studentName} — ${convention.university}) est en attente de votre signature depuis plus de 15 jours.</p><p>Merci de finaliser la signature sur le portail StageTrack afin de permettre le démarrage officiel du stage.</p>`,
     });
     await logAdminAudit(admin, "ANOMALY_REMINDER_SENT", `Convention ${convention.reference}`, `Relance envoyée à ${to}. ${result.simulated ? "(simulé)" : result.sent ? "(envoyé)" : "(échec)"}`);
-    return { success: true, message: result.simulated ? "Relance simulée (SMTP non configuré)." : "Relance envoyée à l'Admin RH." };
+    revalidatePath("/", "layout");
+  return { success: true, message: result.simulated ? "Relance simulée (SMTP non configuré)." : "Relance envoyée à l'Admin RH." };
   }
 
   if (kind === "PROFILE_INCOMPLETE") {
@@ -88,7 +91,8 @@ export async function sendAnomalyReminderAction(kind: "CONVENTION_PENDING" | "PR
       html: `<p>Bonjour ${user.fullName},</p><p>Votre compte est créé mais votre profil est incomplet depuis plusieurs jours. Complétez votre profil (${user.role === "STUDENT" ? "matricule, université, CV" : "informations de structure"}) pour débloquer toutes les fonctionnalités du portail.</p>`,
     });
     await logAdminAudit(admin, "ANOMALY_REMINDER_SENT", `Profil incomplet — ${user.fullName}`, `Relance envoyée à ${user.email}. ${result.simulated ? "(simulé)" : result.sent ? "(envoyé)" : "(échec)"}`);
-    return { success: true, message: result.simulated ? "Relance simulée (SMTP non configuré)." : "Relance envoyée à l'utilisateur." };
+    revalidatePath("/", "layout");
+  return { success: true, message: result.simulated ? "Relance simulée (SMTP non configuré)." : "Relance envoyée à l'utilisateur." };
   }
 
   // TUTOR_MISSING / CONVENTION_MISSING : relance à l'Admin RH de l'entreprise
@@ -103,6 +107,7 @@ export async function sendAnomalyReminderAction(kind: "CONVENTION_PENDING" | "PR
     html: `<p>Bonjour,</p><p>Le stage de <strong>${intern.name}</strong> (${intern.position}) chez ${intern.company.name} est actif sans ${object}.</p><p>Merci de régulariser la situation sur le portail StageTrack dans les meilleurs délais.</p>`,
   });
   await logAdminAudit(admin, "ANOMALY_REMINDER_SENT", `Stage sans tuteur/convention — ${intern.name}`, `Relance envoyée à ${to}. ${result.simulated ? "(simulé)" : result.sent ? "(envoyé)" : "(échec)"}`);
+  revalidatePath("/", "layout");
   return { success: true, message: result.simulated ? "Relance simulée (SMTP non configuré)." : "Relance envoyée à l'Admin RH." };
 }
 
@@ -118,5 +123,6 @@ export async function repairConventionCodeAction(conventionId: string): Promise<
   const newCode = `STK-${randomUUID().slice(0, 8).toUpperCase()}`;
   await db.convention.update({ where: { id: conventionId }, data: { verificationCode: newCode } });
   await logAdminAudit(admin, "CONVENTION_CODE_REGENERATED", `Convention ${convention.reference}`, `Nouveau code de vérification QR : ${newCode} (l'ancien code est invalidé sur /verifier/[code]).`);
+  revalidatePath("/", "layout");
   return { success: true, message: `Code QR régénéré : ${newCode}. L'ancien code est invalide.` };
 }

@@ -8,8 +8,10 @@ import { IncidentResolveButton, AnomalyQuickActions } from "./anomaly-actions";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin/guard";
 import { formatDateTime, formatDate } from "@/lib/admin/format";
+import { EntityLogo } from "@/components/admin/media-avatar";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 type SearchParams = Promise<{ tab?: string }>;
 
@@ -28,12 +30,12 @@ export default async function AnomaliesPage({ searchParams }: { searchParams: Se
       include: { company: true },
     }),
     db.user.findMany({
-      where: { profileCompleted: false, createdAt: { lt: new Date(Date.now() - 5 * 24 * 3600 * 1000) } },
+      where: { deletedAt: null, profileCompleted: false, createdAt: { lt: new Date(Date.now() - 5 * 24 * 3600 * 1000) } },
       orderBy: { createdAt: "asc" },
       take: 20,
     }),
-    db.intern.findMany({ where: { status: "ACTIF", tutorId: null }, include: { company: true } }),
-    db.intern.findMany({ where: { status: "ACTIF", conventions: { none: {} } }, include: { company: true } }),
+    db.intern.findMany({ where: { deletedAt: null, status: "ACTIF", tutorId: null }, include: { company: true } }),
+    db.intern.findMany({ where: { deletedAt: null, status: "ACTIF", conventions: { none: {} } }, include: { company: true } }),
     db.internshipIncident.count({ where: { resolved: false } }),
   ]);
 
@@ -70,18 +72,18 @@ export default async function AnomaliesPage({ searchParams }: { searchParams: Se
       {tab === "incidents" ? (
         <div className="space-y-3">
           {incidents.map((incident) => (
-            <Card key={incident.id} className={`rounded-xl border bg-white shadow-sm ${incident.resolved ? "border-slate-200/80" : "border-[#35c03c]/50"}`}>
+            <Card key={incident.id} className={`rounded-xl border bg-white shadow-sm ${incident.resolved ? "border-slate-200/80" : "border-[#3abd41]/50"}`}>
               <CardContent className="p-4">
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
                   <div className="min-w-0 flex-1 space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Badge className={incident.severity === "HIGH" ? "rounded-full bg-red-600 text-white" : "rounded-full bg-[#35c03c] text-white"}>
+                      <Badge className={incident.severity === "HIGH" ? "rounded-full bg-red-600 text-white" : "rounded-full bg-[#3abd41] text-white"}>
                         {incident.severity === "HIGH" ? "Gravité haute" : "Gravité moyenne"}
                       </Badge>
                       {incident.resolved ? (
                         <Badge className="badge-lime rounded-full">Traité</Badge>
                       ) : (
-                          <Badge variant="outline" className="rounded-full border-[#35c03c]/60 text-[#089c41]">En attente d&apos;arbitrage</Badge>
+                          <Badge variant="outline" className="rounded-full border-[#3abd41]/60 text-[#166534]">En attente d&apos;arbitrage</Badge>
                       )}
                       <span className="text-[11px] text-slate-400">Signalé le {formatDateTime(incident.createdAt)}</span>
                     </div>
@@ -89,13 +91,15 @@ export default async function AnomaliesPage({ searchParams }: { searchParams: Se
                       {incident.internship.name} ({incident.internship.matricule}) — {incident.internship.position}
                     </p>
                     <p className="text-xs text-slate-500">
-                      Entreprise <span className="font-semibold">{incident.internship.company.name}</span>
+                      Entreprise
+                      <EntityLogo src={incident.internship.company.logoUrl} label={incident.internship.company.name} size={16} className="mx-1 inline-flex align-middle" />
+                      <span className="font-semibold">{incident.internship.company.name}</span>
                       {" · "}Université <span className="font-semibold">{incident.internship.universityRef?.acronym ?? incident.internship.university}</span>
                       {" · "}Signataire : {incident.reportedByName}
                     </p>
                     <p className="rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-xs leading-relaxed text-slate-700">{incident.description}</p>
                     {incident.universityResolution ? (
-                      <p className="rounded-lg border border-[#b4f2c4] bg-[#b4f2c4]/30 p-2.5 text-xs leading-relaxed text-[#27be1a]">
+                      <p className="rounded-lg border border-[#d9f2b4] bg-[#d9f2b4]/30 p-2.5 text-xs leading-relaxed text-[#3abd41]">
                         <span className="font-semibold">Décision d&apos;arbitrage :</span> {incident.universityResolution}
                       </p>
                     ) : null}
@@ -134,6 +138,7 @@ export default async function AnomaliesPage({ searchParams }: { searchParams: Se
                       <TableCell>
                         <p className="text-xs font-semibold text-slate-700">{convention.reference} — {convention.studentName}</p>
                         <p className="text-[11px] text-slate-400">
+                          <EntityLogo src={convention.company.logoUrl} label={convention.company.name} size={14} className="mr-1 inline-flex align-middle" />
                           {convention.company.name} · {convention.university} · créée le {formatDate(convention.createdAt)}
                         </p>
                       </TableCell>
@@ -197,7 +202,10 @@ export default async function AnomaliesPage({ searchParams }: { searchParams: Se
                     <TableRow key={intern.id}>
                       <TableCell>
                         <p className="text-xs font-semibold text-slate-700">{intern.name} — {intern.position}</p>
-                        <p className="text-[11px] text-slate-400">{intern.company.name} · démarré le {formatDate(intern.startDate)}</p>
+                        <p className="text-[11px] text-slate-400">
+                          <EntityLogo src={intern.company.logoUrl} label={intern.company.name} size={14} className="mr-1 inline-flex align-middle" />
+                          {intern.company.name} · démarré le {formatDate(intern.startDate)}
+                        </p>
                       </TableCell>
                       <TableCell className="w-64">
                         <AnomalyQuickActions kind="TUTOR_MISSING" targetId={intern.id} repairable={false} disabled={admin.role === "AUDITOR"} />
@@ -227,7 +235,10 @@ export default async function AnomaliesPage({ searchParams }: { searchParams: Se
                     <TableRow key={intern.id}>
                       <TableCell>
                         <p className="text-xs font-semibold text-slate-700">{intern.name} — {intern.position}</p>
-                        <p className="text-[11px] text-slate-400">{intern.company.name} · démarré le {formatDate(intern.startDate)}</p>
+                        <p className="text-[11px] text-slate-400">
+                          <EntityLogo src={intern.company.logoUrl} label={intern.company.name} size={14} className="mr-1 inline-flex align-middle" />
+                          {intern.company.name} · démarré le {formatDate(intern.startDate)}
+                        </p>
                       </TableCell>
                       <TableCell className="w-64">
                         <AnomalyQuickActions kind="CONVENTION_MISSING" targetId={intern.id} repairable={false} disabled={admin.role === "AUDITOR"} />
