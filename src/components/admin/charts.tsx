@@ -20,7 +20,7 @@ import {
 
 const NAVY = "#0852dd";
 const NAVY_LIGHT = "#1D5CA8";
-const GOLD = "#35c03c";
+const GOLD = "#3abd41";
 const LIME = "#86C55B";
 const SLATE = "#64748B";
 

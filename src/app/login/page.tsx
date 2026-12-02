@@ -20,7 +20,7 @@ export default function LoginPage() {
           </span>
           <div>
             <p className="text-lg font-bold tracking-tight">StageTrack Control</p>
-            <p className="text-xs text-[#b4f2c4]">Centre de Supervision &amp; Gouvernance</p>
+            <p className="text-xs text-[#d9f2b4]">Centre de Supervision &amp; Gouvernance</p>
           </div>
         </div>
 
@@ -84,7 +84,7 @@ export default function LoginPage() {
               <LoginForm />
             </Suspense>
 
-            <div className="mt-6 flex items-start gap-2 rounded-lg border border-[#35c03c]/30 bg-[#35c03c]/10 p-3 text-xs text-[#6B5B12]">
+            <div className="mt-6 flex items-start gap-2 rounded-lg border border-[#3abd41]/30 bg-[#3abd41]/10 p-3 text-xs text-[#6B5B12]">
               <IconShieldCheck className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
               <p>
                 Protection anti-brute-force active : 5 tentatives maximum par période de 15 minutes.

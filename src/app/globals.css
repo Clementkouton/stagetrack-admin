@@ -3,14 +3,15 @@
 @import "shadcn/tailwind.css";
 @custom-variant dark (&:is(.dark *));
 @theme {
-    /* Palette unifiée StageTrack (#0852dd) & Accent Vert (#35c03c / #b4f2c4) */
+    /* Palette officielle StageTrack — Bleu Royal #0852dd · Bleu Nuit #082a52 ·
+       Vert Sauge #d9f2b4 · Vert Émeraude #3abd41 */
     --color-brand: #0852dd;
-    --color-brand-dark: #0852dd;
+    --color-brand-dark: #082a52;
     --color-brand-50: #eff6ff;
     --color-brand-100: #dbeafe;
-    --color-sage: #b4f2c4;
-    --color-sage-dark: #27be1a;
-    --color-gold: #35c03c;
+    --color-sage: #d9f2b4;
+    --color-sage-dark: #166534;
+    --color-gold: #3abd41;
     --color-gold-dark: #22c55e;
     --color-gold-50: #f0fdf4;
     --color-gold-100: #dcfce7;
@@ -64,44 +65,44 @@
 
 :root {
      --font-jakarta: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    /* Palette Bleu Royal (#0852dd) & Vert Sauge (#b4f2c4) */
+    /* Palette officielle StageTrack : Bleu Royal (#0852dd) & Vert Sauge (#d9f2b4) */
     --background: #f8fafc;
     --foreground: #0f172a;
     --card: #ffffff;
-    --card-foreground: #0538af;
+    --card-foreground: #082a52;
     --popover: #ffffff;
-    --popover-foreground: #073ec0;
+    --popover-foreground: #082a52;
     --primary: #0852dd;
     --primary-foreground: #ffffff;
-    --secondary: #c7e797;
-    --secondary-foreground: #089c41;
+    --secondary: #d9f2b4;
+    --secondary-foreground: #06b94a;
     --muted: #f1f5f9;
     --muted-foreground: #64748b;
     --accent: #eff6ff;
     --accent-foreground: #0852dd;
-    --destructive: #dc2626;
+    --destructive: oklch(0.577 0.245 27.325);
     --border: #e2e8f0;
     --input: #cbd5e1;
     --ring: #0852dd;
     --chart-1: #0852dd;
-    --chart-2: #27be1a;
-    --chart-3: #2bca46;
+    --chart-2: #3abd41;
+    --chart-3: #22c55e;
     --chart-4: #2563eb;
     --chart-5: #0891b2;
     --radius: 0.625rem;
     --sidebar: #0852dd;
     --sidebar-foreground: #ffffff;
-    --sidebar-primary: #b4f2c4;
-    --sidebar-primary-foreground: #0852dd;
-    --sidebar-accent: #0852dd;
+    --sidebar-primary: #d9f2b4;
+    --sidebar-primary-foreground: #082a52;
+    --sidebar-accent: #082a52;
     --sidebar-accent-foreground: #ffffff;
     --sidebar-border: rgba(255, 255, 255, 0.14);
-    --sidebar-ring: #b4f2c4;
+    --sidebar-ring: #d9f2b4;
     /* Variables complémentaires StageTrack Control */
-    --lime-soft: #b4f2c4;
-    --lime-text: #03c94f;
-    --gold-academic: #010201;
-    --navy-hover: #0852dd;
+    --lime-soft: #d9f2b4;
+    --lime-text: #166534;
+    --gold-academic: #3abd41;
+    --navy-hover: #082a52;
 }
 
 .dark {
@@ -111,10 +112,10 @@
     --card-foreground: oklch(0.985 0 0);
     --popover: oklch(0.205 0 0);
     --popover-foreground: oklch(0.985 0 0);
-    --primary: #0b56cf;
+    --primary: #0852dd;
     --primary-foreground: #ffffff;
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
+    --secondary: #d9f2b4;
+    --secondary-foreground: #166534;
     --muted: oklch(0.269 0 0);
     --muted-foreground: oklch(0.708 0 0);
     --accent: oklch(0.269 0 0);
@@ -124,18 +125,18 @@
     --input: oklch(1 0 0 / 15%);
     --ring: #3b82f6;
     --chart-1: #3b82f6;
-    --chart-2: #22c55e;
-    --chart-3: #35c03c;
+    --chart-2: #3abd41;
+    --chart-3: #22c55e;
     --chart-4: #60a5fa;
     --chart-5: #38bdf8;
     --sidebar: #0852dd;
     --sidebar-foreground: #ffffff;
-    --sidebar-primary: #b4f2c4;
-    --sidebar-primary-foreground: #0852dd;
-    --sidebar-accent: #0852dd;
+    --sidebar-primary: #d9f2b4;
+    --sidebar-primary-foreground: #082a52;
+    --sidebar-accent: #082a52;
     --sidebar-accent-foreground: #ffffff;
     --sidebar-border: rgba(255, 255, 255, 0.12);
-    --sidebar-ring: #b4f2c4;
+    --sidebar-ring: #d9f2b4;
 }
 
 @layer base {
@@ -156,18 +157,18 @@
    ============================================================ */
 
 .bg-navy-gradient {
-    background: linear-gradient(135deg, #0852dd 0%);
+    background: linear-gradient(135deg, #0852dd 0%, #082a52 100%);
 }
 
 .badge-lime {
-    background-color: #b4f2c4;
-    color: #04bd4b #27be1a;
+    background-color: #d9f2b4;
+    color: #166534;
     font-weight: 600;
 }
 
 .badge-gold {
     background-color: rgba(58, 189, 65, 0.14);
-    color: #15803d;
+    color: #166534;
     font-weight: 600;
 }
 
@@ -201,7 +202,7 @@
 }
 
 
-/* Sidebar mobile (rendue via un portal Sheet) : fond Bleu Royal */
+/* Sidebar mobile (rendue via un portal Sheet) : fond Bleu Royal, survol Bleu Nuit */
 
 div[data-slot="sidebar"][data-sidebar="sidebar"][data-mobile="true"] {
     background-color: var(--color-brand);
