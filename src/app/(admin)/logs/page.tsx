@@ -11,6 +11,7 @@ import { type LogTab } from "@/lib/admin/logs-shared";
 import { LOG_CATEGORY_LABELS } from "@/lib/admin/constants";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 type SearchParams = Promise<{ tab?: string; q?: string; period?: string; page?: string }>;
 
@@ -177,8 +178,8 @@ export default async function LogsPage({ searchParams }: { searchParams: SearchP
                 href={href}
                 className={`${TAB_STYLES} ${
                   active
-                  ? "border-[#35c03c] bg-[#35c03c]/15 text-[#089c41]"
-                  : "border-slate-200 bg-white text-slate-600 hover:border-[#35c03c]/50"
+                  ? "border-[#3abd41] bg-[#3abd41]/15 text-[#166534]"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-[#3abd41]/50"
                 }`}
               >
                 {p.label}

@@ -56,7 +56,7 @@ export function LogDetailSheet({ title, fields, details, metadata, ipAddress }: 
               {metadata === null || metadata === undefined ? (
                 <p className="text-xs italic text-slate-400">Aucune métadonnée enregistrée.</p>
               ) : (
-                  <pre className="admin-scroll max-h-72 overflow-auto rounded-lg bg-slate-950 p-3 text-[11px] leading-relaxed text-[#b4f2c4]">
+                  <pre className="admin-scroll max-h-72 overflow-auto rounded-lg bg-slate-950 p-3 text-[11px] leading-relaxed text-[#d9f2b4]">
                   {JSON.stringify(metadata, null, 2)}
                 </pre>
               )}

@@ -1,8 +1,10 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireSuperAdmin } from "@/lib/admin/guard";
 import { logAdminAudit } from "@/lib/admin/audit";
+import { createSnapshot } from "@/lib/trash-service";
 import { sendAdminMail } from "@/lib/admin/mail";
 import type { ActionResult } from "@/lib/admin/constants";
 
@@ -13,20 +15,33 @@ export async function updateSystemConfigAction(
 ): Promise<ActionResult<{ updatedAt: string }>> {
   const admin = await requireSuperAdmin();
 
-  const config = await db.systemConfig.upsert({
-    where: { id: "global" },
-    update: { [field]: value },
-    create: { id: "global", [field]: value },
-  });
-
   const labels: Record<string, string> = {
     maintenanceMode: "Mode Maintenance global",
     globalBannerActive: "Bannière d'annonce globale",
     aiEnabled: "Activation IA Groq",
     externalOffersEnabled: "Synchronisation des offres externes",
   };
+
+  const before = await db.systemConfig.findUnique({ where: { id: "global" } });
+  const config = await db.systemConfig.upsert({
+    where: { id: "global" },
+    update: { [field]: value },
+    create: { id: "global", [field]: value },
+  });
+  if (before) {
+    await createSnapshot({
+      entityType: "SYSTEM_CONFIG",
+      entityId: "global",
+      entityLabel: `Configuration système — ${labels[field]}`,
+      actionType: "UPDATE_CONFIG",
+      previousData: { ...before },
+      actor: admin,
+    });
+  }
+
   await logAdminAudit(admin, "CONFIG_UPDATED", labels[field], `Nouvelle valeur : ${value ? "ACTIVÉ" : "DÉSACTIVÉ"}.`);
 
+  revalidatePath("/", "layout");
   return {
     success: true,
     message: `${labels[field]} ${value ? "activé" : "désactivé"}.`,
@@ -39,16 +54,40 @@ export async function updateConfigTextAction(field: "maintenanceMessage" | "glob
   const admin = await requireSuperAdmin();
   const clean = text.trim();
   if (field === "globalBannerText" && clean.length === 0) {
+    const before = await db.systemConfig.findUnique({ where: { id: "global" } });
     await db.systemConfig.update({ where: { id: "global" }, data: { globalBannerText: null } });
+    if (before) {
+      await createSnapshot({
+        entityType: "SYSTEM_CONFIG",
+        entityId: "global",
+        entityLabel: "Configuration système — Texte de la bannière globale",
+        actionType: "UPDATE_CONFIG",
+        previousData: { ...before },
+        actor: admin,
+      });
+    }
     await logAdminAudit(admin, "CONFIG_UPDATED", "Texte de la bannière globale", "Bannière réinitialisée (texte vide).");
+    revalidatePath("/", "layout");
     return { success: true, message: "Texte de la bannière réinitialisé." };
   }
   if (clean.length < 10) {
     return { success: false, message: "Le message doit comporter au moins 10 caractères." };
   }
+  const beforeText = await db.systemConfig.findUnique({ where: { id: "global" } });
   await db.systemConfig.update({ where: { id: "global" }, data: { [field]: clean } });
   const label = field === "maintenanceMessage" ? "Message de maintenance" : "Texte de la bannière globale";
+  if (beforeText) {
+    await createSnapshot({
+      entityType: "SYSTEM_CONFIG",
+      entityId: "global",
+      entityLabel: `Configuration système — ${label}`,
+      actionType: "UPDATE_CONFIG",
+      previousData: { ...beforeText },
+      actor: admin,
+    });
+  }
   await logAdminAudit(admin, "CONFIG_UPDATED", label, `Nouveau contenu : « ${clean} »`);
+  revalidatePath("/", "layout");
   return { success: true, message: `${label} enregistré.` };
 }
 
@@ -71,7 +110,7 @@ export async function broadcastAction(
 
   const where = target === "STUDENTS" ? { role: "STUDENT" as const } : target === "COMPANIES" ? { role: "COMPANY" as const } : target === "UNIVERSITIES" ? { role: "UNIVERSITY" as const } : {};
   const users = await db.user.findMany({
-    where: { ...where, isSuspended: false },
+    where: { ...where, deletedAt: null, isSuspended: false },
     select: { id: true, email: true, fullName: true },
   });
   if (users.length === 0) {
@@ -110,6 +149,7 @@ export async function broadcastAction(
     `Notification « ${cleanTitle} » diffusée à ${users.length} utilisateur(s).${sendEmail ? emailStatus : " (sans e-mail)"}`,
   );
 
+  revalidatePath("/", "layout");
   return {
     success: true,
     message: `Diffusion réussie : notification in-app créée pour ${users.length} utilisateur(s).${sendEmail ? emailStatus : ""}`,

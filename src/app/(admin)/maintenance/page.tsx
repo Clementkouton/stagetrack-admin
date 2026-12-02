@@ -1,12 +1,15 @@
-import { IconSettings, IconSpeakerphone } from "@tabler/icons-react";
+import { IconSettings, IconSpeakerphone, IconExternalLink } from "@tabler/icons-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/admin/page-header";
 import { ConfigToggle, ConfigTextEditor, BroadcastForm } from "./config-controls";
 import { requireAdmin } from "@/lib/admin/guard";
 import { db } from "@/lib/db";
+import { STAGETRACK_PUBLIC_URL } from "@/lib/admin/constants";
 import { formatDateTime } from "@/lib/admin/format";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export default async function MaintenancePage() {
   const session = await requireAdmin();
@@ -26,13 +29,26 @@ export default async function MaintenancePage() {
       <PageHeader
         title="Maintenance & Diffusion"
         description={`Configuration globale de la plateforme (dernière modification : ${formatDateTime(config.updatedAt)}). Ces interrupteurs pilotent le portail principal StageTrack en temps réel.`}
+        actions={
+          <Button
+            variant="outline"
+            size="sm"
+            className="gap-1.5 border-[#0852dd]/40 text-[#0852dd] hover:bg-[#eff6ff]"
+            render={
+              <a href={STAGETRACK_PUBLIC_URL} target="_blank" rel="noopener noreferrer" />
+            }
+          >
+            Ouvrir le portail public pour vérifier
+            <IconExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </Button>
+        }
       />
 
       {!isSuperAdmin ? (
-        <Card className="rounded-xl border-[#35c03c]/40 bg-[#35c03c]/10 p-8 text-center shadow-sm">
-          <IconSettings className="mx-auto mb-2 h-8 w-8 text-[#089c41]" aria-hidden="true" />
-          <p className="text-sm font-semibold text-[#089c41]">Accès restreint au Super-Admin</p>
-          <p className="mt-1 text-xs text-[#089c41]/80">
+        <Card className="rounded-xl border-[#3abd41]/40 bg-[#3abd41]/10 p-8 text-center shadow-sm">
+          <IconSettings className="mx-auto mb-2 h-8 w-8 text-[#166534]" aria-hidden="true" />
+          <p className="text-sm font-semibold text-[#166534]">Accès restreint au Super-Admin</p>
+          <p className="mt-1 text-xs text-[#166534]/80">
             Votre rôle ({session.role}) autorise la consultation mais pas la modification de la configuration globale.
           </p>
         </Card>
