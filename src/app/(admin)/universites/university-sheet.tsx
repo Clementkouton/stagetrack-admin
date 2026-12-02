@@ -13,6 +13,7 @@ export type UniversityCardData = {
   id: string;
   acronym: string;
   name: string;
+  logoUrl: string | null;
   city: string | null;
   isVerified: boolean;
   email: string;
@@ -45,7 +46,7 @@ export function UniversityActions({ university, disabled }: { university: Univer
       size="sm"
       variant="outline"
       disabled={pending || disabled}
-      className={`gap-1.5 ${university.isVerified ? "border-slate-300 text-slate-600" : "border-[#27be1a]/50 text-[#27be1a] hover:bg-[#b4f2c4]/40"}`}
+      className={`gap-1.5 ${university.isVerified ? "border-slate-300 text-slate-600" : "border-[#3abd41]/50 text-[#3abd41] hover:bg-[#d9f2b4]/40"}`}
       onClick={toggle}
     >
       {pending ? <Loader2Icon className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : university.isVerified ? <ShieldOffIcon className="h-3.5 w-3.5" aria-hidden="true" /> : <ShieldCheckIcon className="h-3.5 w-3.5" aria-hidden="true" />}

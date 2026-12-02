@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireModerationRights } from "@/lib/admin/guard";
 import { logAdminAudit } from "@/lib/admin/audit";
@@ -20,6 +21,7 @@ export async function setUniversityVerificationAction(universityId: string, veri
       ? "Validation officielle du compte établissement après contrôle des pièces institutionnelles."
       : "Validation retirée : l'établissement est requalifié en « en attente de vérification ».",
   );
+  revalidatePath("/", "layout");
   return {
     success: true,
     message: verified

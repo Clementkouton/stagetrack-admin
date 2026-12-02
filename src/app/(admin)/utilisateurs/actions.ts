@@ -1,8 +1,10 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireModerationRights } from "@/lib/admin/guard";
 import { logAdminAudit } from "@/lib/admin/audit";
+import { createSnapshot } from "@/lib/trash-service";
 import { hashPassword, generateTemporaryPassword } from "@/lib/admin/password";
 import { sendAdminMail } from "@/lib/admin/mail";
 import { formatDateTime } from "@/lib/admin/format";
@@ -18,8 +20,17 @@ export async function suspendUserAction(userId: string, motif: string): Promise<
   const user = await db.user.findUnique({ where: { id: userId } });
   if (!user) return { success: false, message: "Utilisateur introuvable." };
 
+  await createSnapshot({
+    entityType: "USER",
+    entityId: user.id,
+    entityLabel: `Utilisateur ${user.fullName} (${user.email})`,
+    actionType: "SUSPEND",
+    previousData: { ...user },
+    actor: admin,
+  });
   await db.user.update({ where: { id: userId }, data: { isSuspended: true, suspendedReason: cleanMotif } });
   await logAdminAudit(admin, "USER_SUSPENDED", `Utilisateur ${user.fullName} (${user.email})`, `Motif : ${cleanMotif}`);
+  revalidatePath("/", "layout");
   return { success: true, message: `Le compte de ${user.fullName} est suspendu. Il ne peut plus se connecter au portail.` };
 }
 
@@ -31,6 +42,7 @@ export async function reactivateUserAction(userId: string): Promise<ActionResult
 
   await db.user.update({ where: { id: userId }, data: { isSuspended: false, suspendedReason: null } });
   await logAdminAudit(admin, "USER_REACTIVATED", `Utilisateur ${user.fullName} (${user.email})`, "Réactivation du compte après contrôle.");
+  revalidatePath("/", "layout");
   return { success: true, message: `Le compte de ${user.fullName} est réactivé.` };
 }
 
@@ -69,6 +81,7 @@ export async function resetUserPasswordAction(userId: string, sendByEmail: boole
         : `Échec d'envoi : ${result.error ?? "erreur SMTP inconnue"}. Le mot de passe reste valable.`;
   }
 
+  revalidatePath("/", "layout");
   return {
     success: true,
     message: `Mot de passe temporaire généré pour ${user.fullName}.`,

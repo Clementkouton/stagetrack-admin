@@ -5,13 +5,16 @@ import { PageHeader } from "@/components/admin/page-header";
 import { UniversityActions, UniversityDetailSheet, type UniversityCardData } from "./university-sheet";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin/guard";
+import { EntityLogo } from "@/components/admin/media-avatar";
 import { formatDate } from "@/lib/admin/format";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export default async function UniversitesPage() {
   const admin = await requireAdmin();
   const universities = await db.universityProfile.findMany({
+    where: { deletedAt: null }, // masquer les établissements mis à la corbeille
     orderBy: [{ isVerified: "asc" }, { acronym: "asc" }],
     include: {
       departments: { include: { _count: { select: { students: true } } } },
@@ -25,6 +28,7 @@ export default async function UniversitesPage() {
     id: uni.id,
     acronym: uni.acronym,
     name: uni.name,
+    logoUrl: uni.logoUrl,
     city: uni.city,
     isVerified: uni.isVerified,
     email: uni.user.email,
@@ -64,9 +68,7 @@ export default async function UniversitesPage() {
             <CardHeader className="pb-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#0852dd] text-sm font-bold text-[#b4f2c4]" aria-hidden="true">
-                    {uni.acronym.slice(0, 5)}
-                  </span>
+                  <EntityLogo src={uni.logoUrl} label={uni.name} size={44} />
                   <div>
                     <CardTitle className="text-sm font-bold text-slate-800">{uni.name}</CardTitle>
                     <p className="mt-0.5 text-[11px] text-slate-400">
@@ -77,7 +79,7 @@ export default async function UniversitesPage() {
                 {uni.isVerified ? (
                   <Badge className="badge-lime shrink-0 rounded-full">Validé</Badge>
                 ) : (
-                    <Badge variant="outline" className="shrink-0 rounded-full border-[#35c03c]/50 text-[#089c41]">
+                    <Badge variant="outline" className="shrink-0 rounded-full border-[#3abd41]/50 text-[#166534]">
                     En attente
                   </Badge>
                 )}

@@ -6,15 +6,17 @@ import { PageHeader } from "@/components/admin/page-header";
 import { UserDetailSheet, type UserRow } from "./user-detail-sheet";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin/guard";
-import { formatDate, initials, avatarColor } from "@/lib/admin/format";
+import { formatDate } from "@/lib/admin/format";
+import { UserAvatar } from "@/components/admin/media-avatar";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 type SearchParams = Promise<{ q?: string; role?: string; status?: string }>;
 
 const ROLE_LABELS: Record<string, { label: string; classes: string }> = {
   STUDENT: { label: "Étudiant", classes: "bg-[#0852dd]/10 text-[#0852dd]" },
-  COMPANY: { label: "Entreprise", classes: "bg-[#35c03c]/15 text-[#089c41]" },
+  COMPANY: { label: "Entreprise", classes: "bg-[#3abd41]/15 text-[#166534]" },
   UNIVERSITY: { label: "Université", classes: "bg-purple-100 text-purple-700" },
   ADMIN: { label: "Admin", classes: "bg-slate-200 text-slate-700" },
 };
@@ -27,6 +29,7 @@ export default async function UtilisateursPage({ searchParams }: { searchParams:
   const status = params.status ?? "ALL";
 
   const where = {
+    deletedAt: null, // masquer les comptes mis à la corbeille
     ...(role !== "ALL" ? { role: role as "STUDENT" | "COMPANY" | "UNIVERSITY" | "ADMIN" } : {}),
     ...(status === "ACTIVE" ? { isSuspended: false } : status === "SUSPENDED" ? { isSuspended: true } : {}),
     ...(q
@@ -55,13 +58,17 @@ export default async function UtilisateursPage({ searchParams }: { searchParams:
     },
   });
 
-  const [totalUsers, suspendedCount] = await Promise.all([db.user.count(), db.user.count({ where: { isSuspended: true } })]);
+  const [totalUsers, suspendedCount] = await Promise.all([
+    db.user.count({ where: { deletedAt: null } }),
+    db.user.count({ where: { deletedAt: null, isSuspended: true } }),
+  ]);
 
   const rows: UserRow[] = users.map((user) => ({
     id: user.id,
     fullName: user.fullName,
     email: user.email,
     role: user.role,
+    avatarUrl: user.avatarUrl,
     isSuspended: user.isSuspended,
     suspendedReason: user.suspendedReason,
     profileCompleted: user.profileCompleted,
@@ -131,7 +138,7 @@ export default async function UtilisateursPage({ searchParams }: { searchParams:
                 key={s.key}
                 href={href}
                 className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
-                  active ? "border-[#35c03c] bg-[#35c03c]/15 text-[#089c41]" : "border-slate-200 bg-white text-slate-600 hover:border-[#35c03c]/50"
+                  active ? "border-[#3abd41] bg-[#3abd41]/15 text-[#166534]" : "border-slate-200 bg-white text-slate-600 hover:border-[#3abd41]/50"
                 }`}
               >
                 {s.label}
@@ -163,13 +170,7 @@ export default async function UtilisateursPage({ searchParams }: { searchParams:
                     <TableRow key={user.id}>
                       <TableCell>
                         <div className="flex items-center gap-2.5">
-                          <span
-                            className="flex h-8 w-8 items-center justify-center rounded-full text-[11px] font-bold text-white"
-                            style={{ backgroundColor: avatarColor(user.fullName) }}
-                            aria-hidden="true"
-                          >
-                            {initials(user.fullName)}
-                          </span>
+                          <UserAvatar src={user.avatarUrl} label={user.fullName} size={32} />
                           <div>
                             <p className="text-xs font-semibold text-slate-700">{user.fullName}</p>
                             <p className="text-[11px] text-slate-400">{user.email}</p>
@@ -189,7 +190,7 @@ export default async function UtilisateursPage({ searchParams }: { searchParams:
                             <span className="rounded-full bg-red-100 px-2 py-0.5 text-[11px] font-semibold text-red-700">Suspendu</span>
                           </span>
                         ) : (
-                            <span className="rounded-full bg-[#b4f2c4]/60 px-2 py-0.5 text-[11px] font-semibold text-[#27be1a]">Actif</span>
+                            <span className="rounded-full bg-[#d9f2b4]/60 px-2 py-0.5 text-[11px] font-semibold text-[#3abd41]">Actif</span>
                         )}
                       </TableCell>
                       <TableCell className="text-xs text-slate-500">{user.createdAt}</TableCell>
