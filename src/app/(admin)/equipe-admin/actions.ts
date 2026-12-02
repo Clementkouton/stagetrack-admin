@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireSuperAdmin } from "@/lib/admin/guard";
 import { logAdminAudit } from "@/lib/admin/audit";
@@ -29,6 +30,7 @@ export async function createAdminAction(
     data: { fullName: cleanName, email: cleanEmail, passwordHash: hashPassword(password), role, isActive: true },
   });
   await logAdminAudit(admin, "ADMIN_CREATED", `Compte admin ${created.email} (${role})`, `Nouveau compte créé pour ${created.fullName} avec le rôle ${role}.`);
+  revalidatePath("/", "layout");
   return { success: true, message: `Compte de ${created.fullName} créé avec le rôle ${role}.` };
 }
 
@@ -48,5 +50,6 @@ export async function toggleAdminActiveAction(adminId: string, isActive: boolean
 
   await db.superAdmin.update({ where: { id: adminId }, data: { isActive } });
   await logAdminAudit(admin, isActive ? "ADMIN_ACTIVATED" : "ADMIN_DEACTIVATED", `Compte admin ${target.email}`, `${target.fullName} ${isActive ? "réactivé" : "désactivé"}.`);
+  revalidatePath("/", "layout");
   return { success: true, message: `Compte de ${target.fullName} ${isActive ? "activé" : "désactivé"}.` };
 }

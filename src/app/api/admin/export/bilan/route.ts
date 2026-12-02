@@ -18,9 +18,10 @@ export async function GET() {
 
   const [interns, companies] = await Promise.all([
     db.intern.findMany({
+      where: { deletedAt: null },
       select: { universityId: true, status: true, vivierTag: true, universityRef: { select: { acronym: true, city: true } } },
     }),
-    db.company.findMany({ select: { id: true, name: true, city: true, sector: true, _count: { select: { interns: true, offers: true } } } }),
+    db.company.findMany({ where: { deletedAt: null }, select: { id: true, name: true, city: true, sector: true, _count: { select: { interns: true, offers: true } } } }),
   ]);
 
   const topCompanies = [...companies]

@@ -9,6 +9,7 @@ import { requireAdmin } from "@/lib/admin/guard";
 import { AI_SPACE_LABELS } from "@/lib/admin/constants";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 export default async function MonitoringIaPage() {
   await requireAdmin();
@@ -17,7 +18,7 @@ export default async function MonitoringIaPage() {
     db.aiUsageLog.groupBy({ by: ["space"], _count: { _all: true }, _sum: { tokensEstimate: true } }),
     db.aiUsageLog.groupBy({ by: ["model"], _count: { _all: true }, _sum: { tokensEstimate: true } }),
     db.aiUsageLog.findMany({ orderBy: { createdAt: "desc" }, take: 600, select: { createdAt: true, success: true } }),
-    db.intern.findMany({ select: { universityId: true, status: true, vivierTag: true, universityRef: { select: { acronym: true, city: true } } } }),
+    db.intern.findMany({ where: { deletedAt: null }, select: { universityId: true, status: true, vivierTag: true, universityRef: { select: { acronym: true, city: true } } } }),
     db.systemConfig.findUnique({ where: { id: "global" } }),
   ]);
 
@@ -73,6 +74,7 @@ export default async function MonitoringIaPage() {
   const uniRanking = [...uniAgg.values()].sort((a, b) => b.total - a.total);
 
   const topCompanies = await db.company.findMany({
+    where: { deletedAt: null },
     orderBy: { interns: { _count: "desc" } },
     take: 8,
     select: { name: true, city: true, sector: true, isVerified: true, _count: { select: { interns: true, offers: true } } },
@@ -87,7 +89,7 @@ export default async function MonitoringIaPage() {
         description={`Pilotage de la consommation Groq (${totalCalls} requêtes analysées · ~${totalTokens.toLocaleString("fr-FR")} tokens estimés) et rapports statistiques d'insertion au niveau national.`}
         actions={
           <>
-            <Badge variant="outline" className={`rounded-full ${aiEnabled ? "badge-lime border-[#b4f2c4]" : "border-red-200 bg-red-50 text-red-700"}`}>
+            <Badge variant="outline" className={`rounded-full ${aiEnabled ? "badge-lime border-[#d9f2b4]" : "border-red-200 bg-red-50 text-red-700"}`}>
               {aiEnabled ? "IA Groq activée" : "IA Groq désactivée"}
             </Badge>
             <a
@@ -98,7 +100,7 @@ export default async function MonitoringIaPage() {
             </a>
             <a
               href="/api/admin/export/bilan"
-              className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#35c03c]/50 bg-[#35c03c]/10 px-3 text-sm font-medium text-[#089c41] transition hover:bg-[#35c03c]/20"
+              className="inline-flex h-9 items-center gap-2 rounded-lg border border-[#3abd41]/50 bg-[#3abd41]/10 px-3 text-sm font-medium text-[#166534] transition hover:bg-[#3abd41]/20"
             >
               <IconTrendingUp className="h-4 w-4" aria-hidden="true" /> Bilan institutionnel
             </a>
@@ -186,7 +188,7 @@ export default async function MonitoringIaPage() {
                     <TableCell className="text-xs font-semibold text-slate-700">
                       <span className="mr-1.5 text-slate-400">{index + 1}.</span>
                       {company.name}
-                      {company.isVerified ? <span className="ml-1.5 rounded bg-[#b4f2c4]/50 px-1 text-[9px] font-semibold text-[#27be1a]">CERT.</span> : null}
+                      {company.isVerified ? <span className="ml-1.5 rounded bg-[#d9f2b4]/50 px-1 text-[9px] font-semibold text-[#3abd41]">CERT.</span> : null}
                     </TableCell>
                     <TableCell className="text-xs text-slate-500">{company.sector}</TableCell>
                     <TableCell className="text-center text-xs">{company._count.offers}</TableCell>
@@ -224,7 +226,7 @@ export default async function MonitoringIaPage() {
                     <TableCell className="text-center text-xs">{uni.total}</TableCell>
                     <TableCell className="text-center text-xs">{uni.termines}</TableCell>
                     <TableCell className="text-center">
-                      <span className="rounded-full bg-[#b4f2c4]/50 px-2 py-0.5 text-[11px] font-bold text-[#27be1a]">{rate(uni.recrutes, uni.termines)}</span>
+                      <span className="rounded-full bg-[#d9f2b4]/50 px-2 py-0.5 text-[11px] font-bold text-[#3abd41]">{rate(uni.recrutes, uni.termines)}</span>
                     </TableCell>
                   </TableRow>
                 ))}
