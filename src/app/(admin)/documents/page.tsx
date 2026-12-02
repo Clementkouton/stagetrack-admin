@@ -7,9 +7,12 @@ import { PageHeader } from "@/components/admin/page-header";
 import { DocumentRevocationControls } from "./revocation-controls";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin/guard";
+import { STAGETRACK_PUBLIC_URL } from "@/lib/admin/constants";
 import { formatDate } from "@/lib/admin/format";
+import { EntityLogo } from "@/components/admin/media-avatar";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 type SearchParams = Promise<{ tab?: string; status?: string; q?: string }>;
 
@@ -96,10 +99,10 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
           <CardContent className="flex items-center justify-between p-4">
             <div>
               <p className="text-xs font-medium text-slate-500">QR Codes actifs</p>
-              <p className="text-2xl font-bold text-[#27be1a]">{qrTotal}</p>
+              <p className="text-2xl font-bold text-[#3abd41]">{qrTotal}</p>
             </div>
-            <div className="rounded-lg bg-[#b4f2c4]/60 p-2.5">
-              <IconQrcode className="h-5 w-5 text-[#27be1a]" aria-hidden="true" />
+            <div className="rounded-lg bg-[#d9f2b4]/60 p-2.5">
+              <IconQrcode className="h-5 w-5 text-[#3abd41]" aria-hidden="true" />
             </div>
           </CardContent>
         </Card>
@@ -122,8 +125,8 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
                 {totalConventions} <span className="text-sm font-medium text-slate-400">/</span> {totalAttestations}
               </p>
             </div>
-            <div className="rounded-lg bg-[#35c03c]/10 p-2.5">
-              <IconShieldHalf className="h-5 w-5 text-[#089c41]" aria-hidden="true" />
+            <div className="rounded-lg bg-[#3abd41]/10 p-2.5">
+              <IconShieldHalf className="h-5 w-5 text-[#166534]" aria-hidden="true" />
             </div>
           </CardContent>
         </Card>
@@ -163,7 +166,7 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
               key={f.key}
               href={`/documents?tab=${tab}&status=${f.key === "ALL" ? "" : f.key}${q ? `&q=${encodeURIComponent(q)}` : ""}`}
               className={`rounded-full border px-3 py-1 text-[11px] font-medium transition ${
-                active ? "border-[#35c03c] bg-[#35c03c]/10 text-[#089c41]" : "border-slate-200 bg-white text-slate-500 hover:border-[#35c03c]/40"
+                active ? "border-[#3abd41] bg-[#3abd41]/10 text-[#166534]" : "border-slate-200 bg-white text-slate-500 hover:border-[#3abd41]/40"
               }`}
             >
               {f.label}
@@ -222,18 +225,30 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
                         <p className="text-[11px] text-slate-400">Créée le {formatDate(c.createdAt)}</p>
                       </TableCell>
                       <TableCell>
-                        <p className="text-xs text-slate-600">{c.company.name}</p>
-                        <p className="text-[11px] text-slate-400">
-                          {c.signedCompany && c.signedStudent ? "Signée étudiant + entreprise" : "Signatures en cours"}
-                          {c.signedUniversity ? " · Direction des Stages" : ""}
-                        </p>
+                        <div className="flex items-center gap-2.5">
+                          <EntityLogo src={c.company.logoUrl} label={c.company.name} size={28} />
+                          <div>
+                            <p className="text-xs text-slate-600">{c.company.name}</p>
+                            <p className="text-[11px] text-slate-400">
+                              {c.signedCompany && c.signedStudent ? "Signée étudiant + entreprise" : "Signatures en cours"}
+                              {c.signedUniversity ? " · Direction des Stages" : ""}
+                            </p>
+                          </div>
+                        </div>
                       </TableCell>
                       <TableCell>
                         {c.verificationCode ? (
-                        <Badge variant="outline" className="rounded-full border-[#b4f2c4] bg-[#b4f2c4]/30 text-[11px] text-[#27be1a]">
-                            <IconQrcode className="mr-1 h-3 w-3" aria-hidden="true" />
-                            QR actif
-                          </Badge>
+                          <a
+                            href={`${STAGETRACK_PUBLIC_URL}/verifier/${c.verificationCode}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Ouvrir la page publique de vérification QR"
+                          >
+                            <Badge variant="outline" className="rounded-full border-[#d9f2b4] bg-[#d9f2b4]/30 text-[11px] text-[#166534] hover:bg-[#d9f2b4]/60">
+                              <IconQrcode className="mr-1 h-3 w-3" aria-hidden="true" />
+                              QR actif ↗
+                            </Badge>
+                          </a>
                         ) : (
                           <Badge variant="outline" className="rounded-full border-slate-200 text-[11px] text-slate-400">
                             QR à régénérer
@@ -272,10 +287,17 @@ export default async function DocumentsPage({ searchParams }: { searchParams: Se
                       </TableCell>
                       <TableCell>
                         {a.verificationCode ? (
-                        <Badge variant="outline" className="rounded-full border-[#b4f2c4] bg-[#b4f2c4]/30 text-[11px] text-[#27be1a]">
-                            <IconQrcode className="mr-1 h-3 w-3" aria-hidden="true" />
-                            QR actif
-                          </Badge>
+                          <a
+                            href={`${STAGETRACK_PUBLIC_URL}/verifier/${a.verificationCode}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Ouvrir la page publique de vérification QR"
+                          >
+                            <Badge variant="outline" className="rounded-full border-[#d9f2b4] bg-[#d9f2b4]/30 text-[11px] text-[#166534] hover:bg-[#d9f2b4]/60">
+                              <IconQrcode className="mr-1 h-3 w-3" aria-hidden="true" />
+                              QR actif ↗
+                            </Badge>
+                          </a>
                         ) : (
                           <Badge variant="outline" className="rounded-full border-slate-200 text-[11px] text-slate-400">
                             QR à régénérer

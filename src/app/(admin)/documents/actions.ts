@@ -1,8 +1,10 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireModerationRights, requireSuperAdmin } from "@/lib/admin/guard";
 import { logAdminAudit } from "@/lib/admin/audit";
+import { createSnapshot } from "@/lib/trash-service";
 import { sendAdminMail } from "@/lib/admin/mail";
 import type { ActionResult } from "@/lib/admin/constants";
 
@@ -21,7 +23,16 @@ export async function revokeDocumentAction(kind: DocKind, documentId: string, mo
     if (!convention) return { success: false, message: "Convention introuvable." };
     if (convention.isRevoked) return { success: false, message: "Cette convention est déjà révoquée." };
 
+    const previousConvention = { ...convention };
     await db.convention.update({ where: { id: documentId }, data: { isRevoked: true, revokedReason: cleanMotif } });
+    await createSnapshot({
+      entityType: "CONVENTION",
+      entityId: convention.id,
+      entityLabel: `Convention ${convention.reference} — ${convention.studentName ?? "sans étudiant rattaché"}`,
+      actionType: "REVOKE_DOC",
+      previousData: previousConvention,
+      actor: admin,
+    });
     if (convention.studentName) {
       const result = await sendAdminMail({
         to: convention.company.name,
@@ -32,15 +43,26 @@ export async function revokeDocumentAction(kind: DocKind, documentId: string, mo
     } else {
       await logAdminAudit(admin, "DOCUMENT_REVOKED", `Convention ${convention.reference}`, `Motif : ${cleanMotif}`);
     }
-    return { success: true, message: "Convention révoquée — le scan QR affiche immédiatement « RÉVOQUÉ »." };
+    revalidatePath("/", "layout");
+  return { success: true, message: "Convention révoquée — le scan QR affiche immédiatement « RÉVOQUÉ »." };
   }
 
   const attestation = await db.attestation.findUnique({ where: { id: documentId }, include: { intern: true } });
   if (!attestation) return { success: false, message: "Attestation introuvable." };
   if (attestation.isRevoked) return { success: false, message: "Cette attestation est déjà révoquée." };
 
+  const previousAttestation = { ...attestation };
   await db.attestation.update({ where: { id: documentId }, data: { isRevoked: true, revokedReason: cleanMotif } });
+  await createSnapshot({
+    entityType: "ATTESTATION",
+    entityId: attestation.id,
+    entityLabel: `Attestation ${attestation.reference} — ${attestation.intern.name}`,
+    actionType: "REVOKE_DOC",
+    previousData: previousAttestation,
+    actor: admin,
+  });
   await logAdminAudit(admin, "DOCUMENT_REVOKED", `Attestation ${attestation.reference} — ${attestation.intern.name}`, `Motif : ${cleanMotif}`);
+  revalidatePath("/", "layout");
   return { success: true, message: "Attestation révoquée — le scan QR affiche immédiatement « RÉVOQUÉ »." };
 }
 
@@ -53,12 +75,14 @@ export async function restoreDocumentAction(kind: DocKind, documentId: string): 
     if (!convention) return { success: false, message: "Convention introuvable." };
     await db.convention.update({ where: { id: documentId }, data: { isRevoked: false, revokedReason: null } });
     await logAdminAudit(admin, "DOCUMENT_RESTORED", `Convention ${convention.reference}`, "Révocation annulée par le Super-Admin — le document redevient valide.");
-    return { success: true, message: "Convention restaurée : le scan QR redevient « VALIDE »." };
+    revalidatePath("/", "layout");
+  return { success: true, message: "Convention restaurée : le scan QR redevient « VALIDE »." };
   }
 
   const attestation = await db.attestation.findUnique({ where: { id: documentId } });
   if (!attestation) return { success: false, message: "Attestation introuvable." };
   await db.attestation.update({ where: { id: documentId }, data: { isRevoked: false, revokedReason: null } });
   await logAdminAudit(admin, "DOCUMENT_RESTORED", `Attestation ${attestation.reference}`, "Révocation annulée par le Super-Admin — le document redevient valide.");
+  revalidatePath("/", "layout");
   return { success: true, message: "Attestation restaurée : le scan QR redevient « VALIDE »." };
 }

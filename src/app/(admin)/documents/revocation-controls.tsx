@@ -44,7 +44,7 @@ export function DocumentRevocationControls({
       <Button
         size="sm"
         variant="outline"
-        className="gap-1.5 border-[#27be1a]/50 text-[#27be1a] hover:bg-[#b4f2c4]/40"
+        className="gap-1.5 border-[#3abd41]/50 text-[#3abd41] hover:bg-[#d9f2b4]/40"
         disabled={pending || disabled}
         onClick={() => run(() => restoreDocumentAction(kind, documentId))}
         title="Restaurer (Super-Admin uniquement)"
