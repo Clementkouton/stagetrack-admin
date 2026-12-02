@@ -65,7 +65,7 @@ function buildEmailShell(subject: string, innerHtml: string): string {
   <div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:0 auto;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden">
     <div style="background:#0852dd;color:#ffffff;padding:24px 32px">
       <div style="font-size:18px;font-weight:bold;letter-spacing:0.5px">StageTrack</div>
-      <div style="font-size:12px;color:#b4f2c4;margin-top:4px">Centre de Supervision &amp; Gouvernance — République du Bénin</div>
+      <div style="font-size:12px;color:#d9f2b4;margin-top:4px">Centre de Supervision &amp; Gouvernance — République du Bénin</div>
     </div>
     <div style="padding:28px 32px;color:#0f172a;font-size:14px;line-height:1.6">
       <h2 style="margin:0 0 16px;font-size:17px;color:#0852dd">${subject}</h2>

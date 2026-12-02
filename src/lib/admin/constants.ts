@@ -3,6 +3,13 @@ import type { AdminSession } from "@/lib/admin/session";
 
 export type { AdminSession };
 
+/**
+ * URL publique du portail principal StageTrack (partage la même base Neon).
+ * Utilisée pour les liens directs de contrôle croisé : fiche entreprise
+ * publique, page de vérification QR d'un document…
+ */
+export const STAGETRACK_PUBLIC_URL = (process.env.STAGETRACK_PUBLIC_URL ?? "https://stagetrack.bj").replace(/\/$/, "");
+
 /** Résultat standard des Server Actions côté client. */
 export type ActionResult<T = undefined> =
   | { success: true; message: string; data?: T }
