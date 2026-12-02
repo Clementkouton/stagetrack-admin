@@ -198,7 +198,7 @@ export default async function CorbeillePage({ searchParams }: { searchParams: Se
           <CardHeader className="pb-2">
             <CardTitle className="text-sm font-semibold text-[#0852dd]">Historique des actions destructrices (DataSnapshot)</CardTitle>
             <CardDescription className="text-xs">
-              Chaque suppression, suspension, révocation, changement de configuration ou modération archive l&apos;état complet antérieur de l'entité. « Marche arrière » rétablit exactement cet état.
+              Chaque suppression, suspension, révocation, changement de configuration ou modération archive l&apos;état complet antérieur de l&apos;entité. « Marche arrière » rétablit exactement cet état.
             </CardDescription>
           </CardHeader>
           <CardContent className="p-0">
