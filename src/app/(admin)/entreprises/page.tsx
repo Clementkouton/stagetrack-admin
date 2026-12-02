@@ -8,10 +8,13 @@ import { CompanyActions } from "./offer-actions";
 import { OfferActions } from "./offer-actions";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/lib/admin/guard";
-import { formatDate, initials, avatarColor } from "@/lib/admin/format";
+import { STAGETRACK_PUBLIC_URL } from "@/lib/admin/constants";
+import { formatDate } from "@/lib/admin/format";
+import { EntityLogo } from "@/components/admin/media-avatar";
 import { detectSuspiciousContent } from "@/lib/admin/constants";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 type SearchParams = Promise<{ tab?: string; q?: string }>;
 
@@ -24,7 +27,7 @@ export default async function EntreprisesPage({ searchParams }: { searchParams: 
   const [companies, offers] = await Promise.all([
     tab === "entreprises"
       ? db.company.findMany({
-          where: q ? { OR: [{ name: { contains: q, mode: "insensitive" as const } }, { sector: { contains: q, mode: "insensitive" as const } }, { city: { contains: q, mode: "insensitive" as const } }] } : {},
+          where: { deletedAt: null, ...(q ? { OR: [{ name: { contains: q, mode: "insensitive" as const } }, { sector: { contains: q, mode: "insensitive" as const } }, { city: { contains: q, mode: "insensitive" as const } }] } : {}) },
           orderBy: [{ isVerified: "asc" }, { name: "asc" }],
           take: 50,
           include: { _count: { select: { offers: true, interns: true } } },
@@ -32,7 +35,7 @@ export default async function EntreprisesPage({ searchParams }: { searchParams: 
       : Promise.resolve([]),
     tab === "offres"
       ? db.offer.findMany({
-          where: q ? { OR: [{ title: { contains: q, mode: "insensitive" as const } }, { company: { name: { contains: q, mode: "insensitive" as const } } }] } : {},
+          where: { deletedAt: null, ...(q ? { OR: [{ title: { contains: q, mode: "insensitive" as const } }, { company: { name: { contains: q, mode: "insensitive" as const } } }] } : {}) },
           orderBy: [{ isFlagged: "desc" }, { createdAt: "desc" }],
           take: 40,
           include: { company: { select: { name: true, isVerified: true } }, _count: { select: { candidatures: true } } },
@@ -41,9 +44,9 @@ export default async function EntreprisesPage({ searchParams }: { searchParams: 
   ]);
 
   const [totalCompanies, verifiedCount, flaggedCount] = await Promise.all([
-    db.company.count(),
-    db.company.count({ where: { isVerified: true } }),
-    db.offer.count({ where: { isFlagged: true } }),
+    db.company.count({ where: { deletedAt: null } }),
+    db.company.count({ where: { deletedAt: null, isVerified: true } }),
+    db.offer.count({ where: { deletedAt: null, isFlagged: true } }),
   ]);
 
   return (
@@ -106,16 +109,21 @@ export default async function EntreprisesPage({ searchParams }: { searchParams: 
                     <TableRow key={company.id}>
                       <TableCell>
                         <div className="flex items-center gap-2.5">
-                          <span
-                            className="flex h-8 w-8 items-center justify-center rounded-lg text-[11px] font-bold text-white"
-                            style={{ backgroundColor: avatarColor(company.name) }}
-                            aria-hidden="true"
-                          >
-                            {initials(company.name)}
-                          </span>
+                          <EntityLogo src={company.logoUrl} label={company.name} size={32} />
                           <div>
                             <p className="text-xs font-semibold text-slate-700">{company.name}</p>
-                            <p className="text-[10px] text-slate-400">Inscrite le {formatDate(company.createdAt)}</p>
+                            <p className="text-[10px] text-slate-400">
+                              Inscrite le {formatDate(company.createdAt)}
+                              {" · "}
+                              <a
+                                href={`${STAGETRACK_PUBLIC_URL}/entreprises/${company.id}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-medium text-[#0852dd] underline-offset-2 hover:underline"
+                              >
+                                Fiche publique ↗
+                              </a>
+                            </p>
                           </div>
                         </div>
                       </TableCell>
@@ -127,7 +135,7 @@ export default async function EntreprisesPage({ searchParams }: { searchParams: 
                         {company.isVerified ? (
                           <Badge className="badge-lime rounded-full">Certifiée</Badge>
                         ) : (
-                            <Badge variant="outline" className="rounded-full border-[#35c03c]/50 text-[#089c41]">
+                            <Badge variant="outline" className="rounded-full border-[#3abd41]/50 text-[#166534]">
                             À vérifier
                           </Badge>
                         )}
@@ -163,15 +171,19 @@ export default async function EntreprisesPage({ searchParams }: { searchParams: 
                         {offer.isFlagged ? (
                           <Badge className="rounded-full bg-red-600 text-white">En quarantaine</Badge>
                         ) : detection.length > 0 ? (
-                            <Badge className="rounded-full bg-[#35c03c] text-white">Suspicion auto-détectée</Badge>
+                            <Badge className="rounded-full bg-[#3abd41] text-white">Suspicion auto-détectée</Badge>
                         ) : (
-                              <Badge variant="outline" className="rounded-full border-[#b4f2c4] bg-[#b4f2c4]/40 text-[#27be1a]">Conforme</Badge>
+                              <Badge variant="outline" className="rounded-full border-[#d9f2b4] bg-[#d9f2b4]/40 text-[#3abd41]">Conforme</Badge>
                         )}
                         <span className="text-[11px] text-slate-400">{formatDate(offer.createdAt)}</span>
                       </div>
                       <p className="text-xs text-slate-600">
                         <span className="font-semibold">{offer.company.name}</span>
-                        {offer.company.isVerified ? <span className="ml-1.5 rounded bg-[#b4f2c4]/50 px-1.5 py-0.5 text-[10px] font-semibold text-[#27be1a]">Entreprise certifiée</span> : <span className="ml-1.5 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500">Non certifiée</span>}
+                        {offer.company.isVerified ? <span className="ml-1.5 rounded bg-[#d9f2b4]/50 px-1.5 py-0.5 text-[10px] font-semibold text-[#3abd41]">Entreprise certifiée</span> : <span className="ml-1.5 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500">Non certifiée</span>}
+                        {" · "}
+                        <a href={`${STAGETRACK_PUBLIC_URL}/entreprises/${offer.companyId}`} target="_blank" rel="noopener noreferrer" className="font-medium text-[#0852dd] underline-offset-2 hover:underline">
+                          Voir sur le portail ↗
+                        </a>
                         {" · "}{offer.sector} · {offer.city} · {offer.duration} · {offer.contractType === "PRE_EMBAUCHE" ? "Pré-embauche" : "Stage académique"} · {offer._count.candidatures} candidature(s)
                       </p>
                       {offer.flagReason ? (
@@ -180,7 +192,7 @@ export default async function EntreprisesPage({ searchParams }: { searchParams: 
                         </p>
                       ) : null}
                       {detection.length > 0 ? (
-                        <div className="rounded-lg border border-[#35c03c]/40 bg-[#35c03c]/10 p-2 text-[11px] text-[#089c41]">
+                        <div className="rounded-lg border border-[#3abd41]/40 bg-[#3abd41]/10 p-2 text-[11px] text-[#166534]">
                           <p className="flex items-center gap-1 font-semibold">
                             <IconAlertOctagon className="h-3.5 w-3.5" aria-hidden="true" /> Détection automatique
                           </p>

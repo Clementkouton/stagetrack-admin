@@ -1,8 +1,10 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
 import { requireModerationRights, requireSuperAdmin } from "@/lib/admin/guard";
 import { logAdminAudit } from "@/lib/admin/audit";
+import { createSnapshot, softDeleteEntity } from "@/lib/trash-service";
 import { detectSuspiciousContent } from "@/lib/admin/constants";
 import type { ActionResult } from "@/lib/admin/constants";
 
@@ -21,6 +23,7 @@ export async function setCompanyVerificationAction(companyId: string, verified: 
       ? "Certification officielle accordée après vérification des documents légaux (IFU / RCCM)."
       : "Certification retirée : l'entreprise n'apparaît plus comme partenaire certifié.",
   );
+  revalidatePath("/", "layout");
   return {
     success: true,
     message: verified
@@ -42,6 +45,7 @@ export async function suspendCompanyUsersAction(companyId: string, motif: string
   const userIds = company.team.map((member) => member.userId).filter((id): id is string => id !== null);
   await db.user.updateMany({ where: { id: { in: userIds } }, data: { isSuspended: true, suspendedReason: cleanMotif } });
   await logAdminAudit(admin, "COMPANY_ACCOUNTS_SUSPENDED", `Entreprise ${company.name}`, `${userIds.length} compte(s) suspendu(s). Motif : ${cleanMotif}`);
+  revalidatePath("/", "layout");
   return { success: true, message: `${userIds.length} compte(s) de ${company.name} suspendu(s).` };
 }
 
@@ -52,7 +56,16 @@ export async function setOfferFlagAction(offerId: string, flagged: boolean, reas
   if (!offer) return { success: false, message: "Offre introuvable." };
 
   const cleanReason = flagged ? reason.trim() || "Quarantaine décidée par la modération après revue manuelle." : null;
+  const previous = { ...offer };
   await db.offer.update({ where: { id: offerId }, data: { isFlagged: flagged, flagReason: cleanReason } });
+  await createSnapshot({
+    entityType: "OFFER",
+    entityId: offer.id,
+    entityLabel: `Offre « ${offer.title} » — ${offer.company.name}`,
+    actionType: "MODERATE_OFFER",
+    previousData: previous,
+    actor: admin,
+  });
 
   const autoDetection = detectSuspiciousContent([offer.title, offer.description, offer.missions]);
   await logAdminAudit(
@@ -63,19 +76,32 @@ export async function setOfferFlagAction(offerId: string, flagged: boolean, reas
       ? `Mise en quarantaine. Motif : ${cleanReason}${autoDetection.length > 0 ? ` Détection automatique : ${autoDetection.join(" ; ")}` : ""}`
       : "Quarantaine levée : l'offre redevient visible des étudiants.",
   );
+  revalidatePath("/", "layout");
   return {
     success: true,
     message: flagged ? "Offre mise en quarantaine — plus visible sur le portail." : "Offre réhabilitée et de nouveau publiée.",
   };
 }
 
-/** Suppression définitive d'une offre frauduleuse (Super-Admin uniquement). */
+/** Mise à la corbeille d'une offre frauduleuse (Super-Admin uniquement) :
+ * snapshot de l'état complet, soft delete (deletedAt) et journal d'audit —
+ * restaurable depuis la page Corbeille & Historique. */
 export async function deleteOfferAction(offerId: string): Promise<ActionResult> {
   const admin = await requireSuperAdmin();
   const offer = await db.offer.findUnique({ where: { id: offerId }, include: { company: true } });
   if (!offer) return { success: false, message: "Offre introuvable." };
+  if (offer.deletedAt) return { success: false, message: "Cette offre est déjà dans la corbeille." };
 
-  await db.offer.delete({ where: { id: offerId } });
-  await logAdminAudit(admin, "OFFER_DELETED", `Offre « ${offer.title} » — ${offer.company.name}`, "Suppression définitive d'une offre frauduleuse (candidatures liées déréférencées).");
-  return { success: true, message: "Offre supprimée définitivement de la plateforme." };
+  await createSnapshot({
+    entityType: "OFFER",
+    entityId: offer.id,
+    entityLabel: `Offre « ${offer.title} » — ${offer.company.name}`,
+    actionType: "SOFT_DELETE",
+    previousData: { ...offer, company: offer.company },
+    actor: admin,
+  });
+  await softDeleteEntity("OFFER", offerId, admin.fullName, "Suppression d'une offre frauduleuse (corbeille de la supervision).");
+  await logAdminAudit(admin, "OFFER_SOFT_DELETED", `Offre « ${offer.title} » — ${offer.company.name}`, "Offre mise à la corbeille (retirée du portail, restaurable). Motif consigné dans la corbeille.");
+  revalidatePath("/", "layout");
+  return { success: true, message: "Offre déplacée vers la corbeille — plus visible sur le portail, restaurable depuis Corbeille & Historique." };
 }

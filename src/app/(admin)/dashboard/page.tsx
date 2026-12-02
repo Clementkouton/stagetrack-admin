@@ -18,6 +18,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { PageHeader } from "@/components/admin/page-header";
 import { KpiCard } from "@/components/admin/kpi-card";
+import { MaintenanceShortcutButton } from "./maintenance-shortcut";
 import { RegistrationsChart, UniversityDistributionChart, type RegistrationsPoint, type UniversityBar } from "@/components/admin/charts";
 import { getPlatformHealth, type HealthStatus } from "@/lib/admin/health";
 import { db } from "@/lib/db";
@@ -26,10 +27,11 @@ import { formatDateTime, formatRelative } from "@/lib/admin/format";
 import { LOG_CATEGORY_LABELS } from "@/lib/admin/constants";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
 
 const HEALTH_LABELS: Record<HealthStatus, { label: string; classes: string; dot: string }> = {
-  OPERATIONAL: { label: "Opérationnel", classes: "border-[#b4f2c4] bg-[#b4f2c4]/30 text-[#27be1a]", dot: "bg-[#27be1a]" },
-  DEGRADED: { label: "Dégradé", classes: "border-[#35c03c]/50 bg-[#35c03c]/10 text-[#089c41]", dot: "bg-[#35c03c]" },
+  OPERATIONAL: { label: "Opérationnel", classes: "border-[#d9f2b4] bg-[#d9f2b4]/30 text-[#3abd41]", dot: "bg-[#3abd41]" },
+  DEGRADED: { label: "Dégradé", classes: "border-[#3abd41]/50 bg-[#3abd41]/10 text-[#166534]", dot: "bg-[#3abd41]" },
   DOWN: { label: "Hors service", classes: "border-red-200 bg-red-50 text-red-700", dot: "bg-red-600" },
   NOT_CONFIGURED: { label: "Non configuré", classes: "border-slate-200 bg-slate-50 text-slate-500", dot: "bg-slate-400" },
   MAINTENANCE: { label: "Maintenance", classes: "border-red-200 bg-red-50 text-red-700", dot: "bg-red-500" },
@@ -48,7 +50,7 @@ function HealthPill({ status, extra }: { status: HealthStatus; extra?: string })
 
 const CATEGORY_BADGE_CLASSES: Record<string, string> = {
   STUDENT: "bg-[#0852dd]/10 text-[#0852dd]",
-  COMPANY_ADMIN: "bg-[#35c03c]/15 text-[#089c41]",
+  COMPANY_ADMIN: "bg-[#3abd41]/15 text-[#166534]",
   TUTOR: "bg-emerald-100 text-emerald-700",
   UNIVERSITY_ADMIN: "bg-purple-100 text-purple-700",
   HEAD_OF_DEPT: "bg-sky-100 text-sky-700",
@@ -60,15 +62,15 @@ export default async function DashboardPage() {
   const admin = await requireAdmin();
   const [health, userCount, studentCount, verifiedCompanies, totalCompanies, universityCount, activeOffers, activeInternships, signedConventions, openTickets, recentLogs, recentAudit, anomalyCount] = await Promise.all([
     getPlatformHealth(),
-    db.user.count(),
-    db.user.count({ where: { role: "STUDENT" } }),
-    db.company.count({ where: { isVerified: true } }),
-    db.company.count(),
-    db.universityProfile.count(),
-    db.offer.count({ where: { status: "PUBLIEE", isFlagged: false } }),
-    db.intern.count({ where: { status: "ACTIF" } }),
+    db.user.count({ where: { deletedAt: null } }),
+    db.user.count({ where: { deletedAt: null, role: "STUDENT" } }),
+    db.company.count({ where: { deletedAt: null, isVerified: true } }),
+    db.company.count({ where: { deletedAt: null } }),
+    db.universityProfile.count({ where: { deletedAt: null } }),
+    db.offer.count({ where: { deletedAt: null, status: "PUBLIEE", isFlagged: false } }),
+    db.intern.count({ where: { deletedAt: null, status: "ACTIF" } }),
     db.convention.count({ where: { status: "SIGNEE", isRevoked: false } }),
-    db.supportTicket.count({ where: { status: { not: "RESOLVED" } } }),
+    db.supportTicket.count({ where: { deletedAt: null, status: { not: "RESOLVED" } } }),
     db.activityLog.findMany({ orderBy: { createdAt: "desc" }, take: 8 }),
     db.adminAuditLog.findMany({ orderBy: { createdAt: "desc" }, take: 5, include: { admin: true } }),
     db.convention.count({ where: { status: "EN_ATTENTE", createdAt: { lt: new Date(Date.now() - 15 * 24 * 3600 * 1000) } } }),
@@ -80,7 +82,7 @@ export default async function DashboardPage() {
   sixMonthsAgo.setDate(1);
   sixMonthsAgo.setHours(0, 0, 0, 0);
   const recentUsers = await db.user.findMany({
-    where: { createdAt: { gte: sixMonthsAgo }, role: { in: ["STUDENT", "COMPANY", "UNIVERSITY"] } },
+    where: { deletedAt: null, createdAt: { gte: sixMonthsAgo }, role: { in: ["STUDENT", "COMPANY", "UNIVERSITY"] } },
     select: { role: true, createdAt: true },
   });
   const monthFmt = new Intl.DateTimeFormat("fr-FR", { month: "short" });
@@ -100,7 +102,7 @@ export default async function DashboardPage() {
   }
 
   // Répartition des stages par université
-  const interns = await db.intern.findMany({ select: { university: true, status: true } });
+  const interns = await db.intern.findMany({ where: { deletedAt: null }, select: { university: true, status: true } });
   const uniAgg = new Map<string, UniversityBar>();
   for (const intern of interns) {
     const key = intern.university || "Non rattaché";
@@ -119,7 +121,7 @@ export default async function DashboardPage() {
         title="Vue d'ensemble"
         description={`${greeting} — santé technique de la plateforme nationale de stages et indicateurs clés de gouvernance.`}
         actions={
-          <Badge variant="outline" className="badge-gold border-[#35c03c]/50">
+          <Badge variant="outline" className="badge-gold border-[#3abd41]/50">
             Connecté à la base StageTrack (PostgreSQL / Neon)
           </Badge>
         }
@@ -176,6 +178,7 @@ export default async function DashboardPage() {
             <p className="truncate text-[11px] text-slate-400" title={health.maintenanceMessage ?? undefined}>
               {health.maintenanceMessage ?? "Aucun incident global déclaré"}
             </p>
+            <MaintenanceShortcutButton active={health.maintenance} disabled={admin.role !== "SUPER_ADMIN"} />
           </CardContent>
         </Card>
       </div>
