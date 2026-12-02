@@ -18,6 +18,10 @@ const nextConfig: NextConfig = {
     dangerouslyAllowSVG: true,
     contentDispositionType: "attachment",
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;",
+    // Avatars & logos réels stockés en base (URLs https : randomuser.me,
+    // avatars GitHub, favicon Google, Vercel Blob…) générés par le seed du
+    // portail StageTrack — affichés via <EntityLogo /> et <UserAvatar />.
+    remotePatterns: [{ protocol: "https", hostname: "**" }],
   },
 };
 

@@ -77,6 +77,10 @@ model User {
   // --- Gouvernance StageTrack Control (administration centrale) ---
   isSuspended      Boolean  @default(false) // Compte suspendu par la supervision admin
   suspendedReason  String?  @db.Text // Motif consigné lors de la suspension
+  // --- Corbeille (soft delete) partagée avec la console stagetrack-admin ---
+  deletedAt        DateTime? // Date de mise à la corbeille (null = compte actif)
+  deletedBy        String?  // Identifiant du SuperAdmin ayant réalisé la suppression
+  deleteReason     String?  @db.Text // Motif consigné lors de la mise à la corbeille
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 
@@ -97,6 +101,9 @@ model UniversityProfile {
   logoUrl   String? // Logo officiel de l'établissement (Vercel Blob / data URL)
   // --- Gouvernance : validation officielle par la supervision StageTrack ---
   isVerified Boolean @default(false) // Compte validé par le centre de supervision
+  deletedAt  DateTime? // Date de mise à la corbeille (null = établissement actif)
+  deletedBy  String?   // Identifiant du SuperAdmin ayant réalisé la suppression
+  deleteReason String? @db.Text // Motif consigné lors de la mise à la corbeille
   createdAt DateTime @default(now())
 
   students    StudentProfile[]
@@ -198,6 +205,10 @@ model Company {
   logoUrl     String? // Logo officiel de l'entreprise (Vercel Blob / data URL)
   // --- Gouvernance : certification / labellisation entreprise partenaire ---
   isVerified  Boolean  @default(false) // Entreprise certifiée par la supervision admin
+  // --- Corbeille (soft delete) partagée avec la console stagetrack-admin ---
+  deletedAt   DateTime? // Date de mise à la corbeille (null = entreprise active)
+  deletedBy   String?   // Identifiant du SuperAdmin ayant réalisé la suppression
+  deleteReason String?  @db.Text // Motif consigné lors de la mise à la corbeille
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
@@ -256,6 +267,10 @@ model Offer {
   // --- Gouvernance : quarantaine anti-spam / anti-fraude (supervision) ---
   isFlagged     Boolean  @default(false) // Offre mise en quarantaine par la modération
   flagReason    String?  @db.Text // Motif de mise en quarantaine (mots-clés interdits, lien douteux…)
+  // --- Corbeille (soft delete) partagée avec la console stagetrack-admin ---
+  deletedAt     DateTime? // Date de mise à la corbeille (null = offre active)
+  deletedBy     String?   // Identifiant du SuperAdmin ayant réalisé la suppression
+  deleteReason  String?   @db.Text // Motif consigné lors de la mise à la corbeille
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
@@ -357,6 +372,10 @@ model Intern {
   endDate       DateTime
   totalWeeks    Int                @default(12)
   status        String             @default("ACTIF") // ACTIF | TERMINE
+  // --- Corbeille (soft delete) partagée avec la console stagetrack-admin ---
+  deletedAt     DateTime?          // Date de mise à la corbeille (null = stage actif)
+  deletedBy     String?            // Identifiant du SuperAdmin ayant réalisé la suppression
+  deleteReason  String?            @db.Text // Motif consigné lors de la mise à la corbeille
   vivierTag     Boolean            @default(false)
   onboarding    String             @default("") // checklist : "1|Tâche|[x]" par ligne
   createdAt     DateTime           @default(now())
@@ -774,7 +793,7 @@ model ActivityLog {
   createdAt   DateTime         @default(now())
 
   @@index([category, createdAt])
-  @@index([createdAt])
+  @@index([actorUserId]) // Recherche : toutes les actions d'un utilisateur
 }
 
 // Traçabilité immuable des actions des administrateurs (jamais modifiée ni purgée)
@@ -805,6 +824,10 @@ model SupportTicket {
   status      String    @default("OPEN") // OPEN | IN_PROGRESS | RESOLVED
   adminReply  String?   @db.Text // Réponse envoyée par email Gmail au demandeur
   repliedAt   DateTime?
+  // --- Corbeille (soft delete) partagée avec la console stagetrack-admin ---
+  deletedAt   DateTime? // Date de mise à la corbeille (null = ticket actif)
+  deletedBy   String?   // Identifiant du SuperAdmin ayant réalisé la suppression
+  deleteReason String?  @db.Text // Motif consigné lors de la mise à la corbeille
   createdAt   DateTime  @default(now())
 
   @@index([status, createdAt])
@@ -822,4 +845,31 @@ model AiUsageLog {
 
   @@index([space, createdAt])
   @@index([model, createdAt])
+}
+
+// ============================================================
+// CORBEILLE & HISTORIQUE (exclusif à la console stagetrack-admin)
+// ------------------------------------------------------------
+// Chaque action destructrice de la supervision (mise à la corbeille,
+// suspension, révocation de document, changement de configuration,
+// modération d'offre) archive l'état complet précédent de l'entité.
+// La corbeille liste les enregistrements soft-deleted (deletedAt non
+// null) ; l'onglet Historique permet l'inspection de previousData et
+// une restauration « marche arrière » vers l'état exact antérieur.
+// ============================================================
+model DataSnapshot {
+  id           String    @id @default(cuid())
+  entityType   String // USER | COMPANY | UNIVERSITY | OFFER | INTERN | SUPPORT_TICKET | CONVENTION | ATTESTATION | SYSTEM_CONFIG
+  entityId     String // Id de l'entité impactée
+  entityLabel  String // Libellé lisible (« Entreprise MTN Bénin », offre, ticket…)
+  actionType   String // SOFT_DELETE | SUSPEND | REVOKE_DOC | UPDATE_CONFIG | MODERATE_OFFER
+  previousData Json // Snapshot JSON complet de l'entité AVANT l'action
+  actorName    String // Nom de l'administrateur (dénormalisé)
+  actorRole    String // Rôle au moment de l'action (SUPER_ADMIN | MODERATOR | AUDITOR)
+  restoredAt   DateTime? // Date d'une éventuelle restauration « marche arrière »
+  restoredBy   String? // Nom de l'administrateur ayant restauré
+  createdAt    DateTime  @default(now())
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
 }
