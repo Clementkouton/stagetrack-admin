@@ -19,6 +19,12 @@
     --color-body: #475569;
 }
 
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 @theme inline {
     --color-background: var(--background);
     --color-foreground: var(--foreground);
